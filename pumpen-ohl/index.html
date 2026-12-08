@@ -8,12 +8,12 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="generator" content="TWN Media">
 <meta name="twn-slug" content="pumpen-ohl">
-<meta name="twn-layout" content="hero=glass strip=marquee services=grid surface=glass fx=water">
+<meta name="twn-layout" content="grammar=classic palette=kohle font=didone nav=bar hero=logo services=list close=invert strip=marquee">
 <title>Pumpen Ohl – Sanitär &amp; Heizung in Berlin-Blankenfelde</title>
 <meta name="description" content="Pumpen Ohl: Sanitär &amp; Heizung in Berlin-Blankenfelde. Pumpen, Brunnen, Schwimmbad-, Sanitär- und Abwassertechnik aus Blankenfelde – Beratung, Verkauf, Reparatur, Wartung und Installation. Herstellerneutral und individuell angepasst.">
-<meta name="theme-color" content="#f3f6fa">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230f62fe%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22Arial%22%20font-weight%3D%22700%22%20font-size%3D%2228%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%3EPO%3C%2Ftext%3E%3C%2Fsvg%3E">
-<style>:root{--bg:#f3f6fa;--surface:#ffffff;--surface2:#e4ebf4;--ink:#0a2540;--muted:#4f6784;--line:rgba(10,37,64,.1);--line-strong:rgba(0,0,0,.15);--accent:#0f62fe;--accent-ink:#ffffff;--head:"Helvetica Neue", "Neue Haas Grotesk Display Pro", "Segoe UI", Arial, sans-serif;--head-w:700;--head-case:none;--track:-.035em;--radius:14px;--h1-lh:0.96;--body:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;color-scheme:light}
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23f6d40a%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22Arial%22%20font-weight%3D%22700%22%20font-size%3D%2228%22%20text-anchor%3D%22middle%22%20fill%3D%22%23111111%22%3EPO%3C%2Ftext%3E%3C%2Fsvg%3E">
+<style>:root{--bg:#141414;--surface:#1d1d1d;--surface2:#272727;--ink:#f4f2ee;--muted:#a6a29b;--line:rgba(255,255,255,.09);--line-strong:rgba(255,255,255,.17);--accent:#f6d40a;--accent-ink:#111111;--head:Didot, "Bodoni 72", "Bodoni MT", "Times New Roman", serif;--head-w:700;--head-case:none;--track:-.02em;--radius:16px;--h1-lh:0.98;--body:Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;--h1-style2:italic;--h1-scale:1;color-scheme:dark}
 /* TWN Media – Basis-Stylesheet für Lead-Websites. Theme kommt über :root-Variablen aus trades.js. */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
@@ -461,10 +461,138 @@ body{background-color:var(--wash,var(--bg));transition:background-color .9s ease
 .about .src{margin-top:22px}
 @media (max-width:860px){.about-grid{grid-template-columns:1fr}}
 @media (max-width:380px){.facts{grid-template-columns:1fr}}
+
+/* ═════════════════════════════════════════════════════════════
+   DESIGN-DNA – Seitengerüst (g-*), Navigation (nav-*), Hero-Element (d-*), Schluss (close-*), Radius (r-*)
+   ═════════════════════════════════════════════════════════════ */
+.hero h1 .ln:nth-child(2)>span{font-style:var(--h1-style2,normal)}
+.r-0 .btn,.r-0 .chip,.r-0 .abar,.r-0 .abar a,.r-0 .abar button,.r-0 .mono,.r-0 .x,.r-0 .form input,.r-0 .form select,.r-0 .form textarea{border-radius:0}
+.r-4 .btn,.r-4 .chip,.r-4 .abar,.r-4 .abar a,.r-4 .abar button,.r-4 .form input,.r-4 .form select,.r-4 .form textarea{border-radius:4px}
+.field .hero-art::after{display:none}
+.field .btn-primary{box-shadow:none}
+
+/* Navigation */
+.nav-loud .nav,.nav-loud .nav.scrolled{background:var(--accent);color:var(--accent-ink);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav-loud .nav-links a{color:inherit;opacity:.78}.nav-loud .nav-links a:hover{opacity:1;color:inherit}
+.nav-loud .brand-name small{color:inherit;opacity:.75}
+.nav-loud .mono{background:var(--accent-ink);color:var(--accent)}
+.nav-loud .nav .btn-primary{background:var(--accent-ink);color:var(--accent);box-shadow:none}
+.nav-minimal .nav-links{display:none}
+.nav-center .nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"links brand btn"}
+.nav-center .brand{grid-area:brand;justify-self:center;flex-direction:column;gap:6px;text-align:center}
+.nav-center .brand-name small{display:none}
+.nav-center .nav-links{grid-area:links;gap:22px}
+.nav-center .nav .btn{grid-area:btn;justify-self:end}
+.nav-center .nav .wrap{height:84px}
+@media (max-width:900px){.nav-center .nav .wrap{grid-template-columns:1fr auto;grid-template-areas:"brand btn";height:72px}.nav-center .brand{justify-self:start;flex-direction:row;text-align:left}.nav-center .brand-name small{display:block}}
+.nav-center .brand .mono,.nav-center .brand .logo{display:none}
+@media (max-width:900px){.nav-center .brand .mono,.nav-center .brand .logo{display:grid}}
+
+/* Gerüst: Plakat */
+.h-poster .wrap{grid-template-columns:1fr;align-content:end;min-height:min(90svh,900px)}
+.h-poster h1{font-size:clamp(3.2rem,12.5vw,11.5rem);line-height:calc(var(--h1-lh,.95) - .04);margin:18px 0 28px}
+.h-poster .lead{font-size:clamp(1.1rem,1.6vw,1.35rem);color:var(--ink);opacity:.82}
+.h-poster .hero-art{position:absolute;right:0;top:clamp(20px,6vw,70px);width:min(360px,32vw);z-index:0}
+.h-poster .hero-copy{position:relative;z-index:1}
+.g-poster h2{font-size:clamp(2.4rem,6vw,5rem)}
+@media (max-width:900px){.h-poster .hero-art{position:relative;right:auto;top:auto;width:min(70vw,300px);justify-self:start;order:-1}}
+
+/* Gerüst: Editorial (Kapitel, Haarlinien) */
+.g-editorial main{counter-reset:ch}
+.g-editorial .sec{border-top:1px solid var(--line-strong)}
+.g-editorial .sec-head .eyebrow::before{counter-increment:ch;content:"Kapitel " counter(ch,decimal-leading-zero) " ·";width:auto;height:auto;background:none;color:var(--accent);letter-spacing:.14em}
+.g-editorial .card{box-shadow:none}
+.g-editorial .lead{font-size:clamp(1.08rem,1.5vw,1.3rem)}
+.g-editorial .hero h1{font-weight:var(--head-w)}
+
+/* Gerüst: Katalog (Hero = Leistungsverzeichnis) */
+.hero-art.d-index{aspect-ratio:auto!important;max-width:520px}
+.hero-art.d-index::after{display:none}
+.index-art .k{margin-bottom:6px}
+.index-art ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-strong)}
+.index-art li a{display:flex;gap:18px;align-items:baseline;padding:14px 2px;border-bottom:1px solid var(--line-strong);text-decoration:none;font:var(--head-w) clamp(1.05rem,1.8vw,1.5rem)/1.15 var(--head);text-transform:var(--head-case);letter-spacing:var(--track);transform:translateX(calc((var(--v) - .4) * var(--i) * 7px));transition:color .2s}
+.index-art li a:hover{color:var(--accent)}
+.index-art .n{font:600 .78rem/1 var(--body);color:var(--accent);letter-spacing:.06em;flex:none}
+
+/* Gerüst: Bühne (feste Kontakt-Seitenleiste) */
+.stage-aside{display:none}
+@media (min-width:1100px){
+  .g-stage main{display:grid;grid-template-columns:300px minmax(0,1fr)}
+  .g-stage main>*{grid-column:2;min-width:0}
+  .g-stage .stage-aside{grid-column:1;grid-row:1/span 30;position:sticky;top:72px;align-self:start;height:calc(100svh - 72px);display:flex;flex-direction:column;gap:10px;padding:34px 28px;border-right:1px solid var(--line);overflow:auto;background:var(--surface)}
+  .g-stage main .wrap{width:calc(100% - clamp(40px,6vw,96px))}
+  .g-stage .hero .wrap{min-height:min(78svh,760px)}
+  .g-stage .stage-nav{display:grid;gap:2px;margin:18px 0;border-top:1px solid var(--line)}
+  .g-stage .stage-nav a{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--muted)}
+  .g-stage .stage-nav a:hover{color:var(--ink)}
+  .g-stage .stage-nav span{color:var(--accent);font-size:.8rem;font-weight:700}
+  .g-stage .nav-links{display:none}
+}
+.stage-name{font:var(--head-w) 1.5rem/1.1 var(--head);letter-spacing:var(--track);margin-top:14px}
+.stage-meta,.stage-addr,.stage-hours{color:var(--muted);font-size:.9rem}
+.stage-tel{font:var(--head-w) 1.45rem/1 var(--head);color:var(--accent);text-decoration:none;margin:10px 0 4px}
+.stage-logo{height:56px;max-width:180px;justify-content:start}
+.stage-aside .btn{margin-top:auto}
+
+/* Gerüst: Siegel (zentriert) */
+.h-masthead .wrap{grid-template-columns:1fr;justify-items:center;text-align:center;min-height:auto}
+.h-masthead .hero-copy{display:flex;flex-direction:column;align-items:center;max-width:980px}
+.h-masthead .lead{margin-inline:auto}
+.h-masthead .hero-cta{justify-content:center}
+.h-masthead .hero-art{order:-1;width:min(300px,62vw);justify-self:center}
+.h-masthead h1{font-size:clamp(2.8rem,7.6vw,6.6rem)}
+
+/* Hero-Element: Kennzahl */
+.fact-art{position:relative;display:grid;place-content:center;text-align:center;width:100%;height:100%}
+.fact-ring{position:absolute;inset:7%;border:1.5px solid var(--line-strong);border-radius:50%}
+.fact-num{position:relative;font:var(--head-w) clamp(4.6rem,13vw,11rem)/.85 var(--head);letter-spacing:-.05em;color:var(--accent);transform:translateY(calc((.4 - var(--v)) * 34px))}
+.fact-lbl{position:relative;display:block;max-width:16em;margin:16px auto 0;font:650 .82rem/1.35 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.fact-line{position:relative;display:block;height:3px;width:calc(min(1, var(--v) * 2.5) * 220px);margin:18px auto 0;background:var(--accent)}
+
+/* Hero-Element: Siegel mit umlaufender Schrift */
+.badge-art .badge-txt{fill:var(--ink);font:700 27px var(--body);letter-spacing:.2em}
+.badge-art .badge-spin{transform-box:view-box;transform-origin:50% 50%;animation:spin 60s linear infinite;rotate:calc(var(--v) * 140deg)}
+.badge-art .badge-ini{fill:var(--accent);font:var(--head-w) 132px var(--head);letter-spacing:-.04em}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Hero-Element: Logo auf Tafel */
+.logo-art{position:relative;display:grid;place-items:center;width:100%;height:100%}
+.logo-plate{display:grid;place-items:center;background:#fff;border-radius:calc(var(--radius) * 2 + 10px);padding:clamp(28px,4vw,56px);max-width:88%;box-shadow:0 40px 90px -40px rgba(0,0,0,.55);transform:rotate(calc((var(--v) - .4) * -9deg)) scale(calc(.94 + var(--v) * .1))}
+.logo-plate img{max-height:190px;width:auto}
+
+/* Schluss-Varianten */
+.close-invert .cta{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.close-invert .cta .eyebrow,.close-invert .cta dt{color:inherit;opacity:.78}
+.close-invert .cta .eyebrow::before{background:currentColor}
+.close-invert .cta .tel{color:inherit}
+.close-invert .cta .btn-primary{background:var(--accent-ink);color:var(--accent);box-shadow:none}
+.close-invert .cta .btn-ghost{border-color:currentColor;color:inherit}
+.close-colophon .cta{background:transparent;border:0;border-top:2px solid var(--ink);border-radius:0;padding:44px 0 0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.close-colophon .cta::after{display:none}
+.close-colophon .cta .tel{font-size:clamp(2.4rem,6.5vw,5rem)}
+
+@media (prefers-reduced-motion:reduce){.badge-art .badge-spin{animation:none}}
+
+/* Korrekturen: lange deutsche Wörter, breite Schriften, Platz für Hero-Elemente */
+.hero h1{overflow-wrap:break-word;hyphens:manual;-webkit-hyphens:manual}
+.hero h1{font-size:calc(clamp(2.7rem,7vw,6rem) * var(--h1-scale,1))}
+.h-center h1{font-size:calc(clamp(3rem,8.6vw,7.6rem) * var(--h1-scale,1))}
+.h-editorial h1{font-size:calc(clamp(3rem,8.4vw,8rem) * var(--h1-scale,1))}
+.h-masthead h1{font-size:calc(clamp(2.8rem,7.6vw,6.6rem) * var(--h1-scale,1))}
+.h-poster h1{font-size:calc(clamp(3rem,10vw,10rem) * var(--h1-scale,1))}
+.hero .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.h-split-rev .wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.h-catalog .wrap{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr)}
+.h-catalog h1{font-size:calc(clamp(2.5rem,5.4vw,4.8rem) * var(--h1-scale,1))}
+.h-poster .wrap,.h-masthead .wrap{grid-template-columns:1fr}
+@media (min-width:901px){.h-poster:has(.hero-art) .hero-copy{max-width:calc(100% - min(360px,32vw) - 32px)}.h-poster .hero-art{top:auto;bottom:clamp(40px,7vw,100px)}}
+@media (max-width:900px){.hero .wrap,.h-catalog .wrap,.h-split-rev .wrap{grid-template-columns:1fr}}
+.g-stage .hero .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+@media (max-width:1300px) and (min-width:1100px){.g-stage .hero h1{font-size:calc(clamp(2.4rem,5vw,4.6rem) * var(--h1-scale,1))}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Pumpen Ohl","address":{"@type":"PostalAddress","streetAddress":"Schildower Straße 30","postalCode":"13159","addressLocality":"Berlin","addressCountry":"DE"},"telephone":"+49309121120","email":"ohl@pumpenohl.de"}</script>
 </head>
-<body class="s-glass fx-water">
+<body class="s-paper fx-water g-classic nav-bar d-logo r-16">
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div><div class="waterfx" aria-hidden="true"><svg viewBox="0 0 2400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 Q75 0 150 22 T300 22 Q375 40 450 22 T600 22 Q675 0 750 22 T900 22 Q975 40 1050 22 T1200 22 Q1275 0 1350 22 T1500 22 Q1575 40 1650 22 T1800 22 Q1875 0 1950 22 T2100 22 Q2175 40 2250 22 T2400 22 V40 H0z"/></svg><svg viewBox="0 0 2400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 Q75 0 150 18 T300 18 Q375 40 450 18 T600 18 Q675 0 750 18 T900 18 Q975 40 1050 18 T1200 18 Q1275 0 1350 18 T1500 18 Q1575 40 1650 18 T1800 18 Q1875 0 1950 18 T2100 18 Q2175 40 2250 18 T2400 18 V40 H0z"/></svg></div>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <div class="pbar" role="note"><span><strong>Entwurf von TWN Media</strong><span class="pb-for"> für Pumpen Ohl</span> · <span class="pb-long">unverbindliche Vorschau, </span>nicht die offizielle Website</span><button type="button" data-pb-close aria-label="Hinweis schließen"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -476,7 +604,7 @@ body{background-color:var(--wash,var(--bg));transition:background-color .9s ease
       <span class="brand-name"><span class="bn">Pumpen Ohl</span><small>Sanitär &amp; Heizung · Berlin-Blankenfelde</small></span>
     </a>
     <nav class="nav-links" aria-label="Hauptnavigation">
-      <a href="#ueber-uns">Über uns</a><a href="#leistungen">Leistungen</a><a href="#ablauf">Ablauf</a><a href="#kontakt">Kontakt</a>
+      <a href="#ueber-uns">Über uns</a><a href="#ablauf">Ablauf</a><a href="#leistungen">Leistungen</a><a href="#kontakt">Kontakt</a>
     </nav>
     <a class="btn btn-primary" href="tel:+49309121120"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>030 9121120</span></a>
   </div>
@@ -484,7 +612,8 @@ body{background-color:var(--wash,var(--bg));transition:background-color .9s ease
 
 <main id="main">
 
-  <section class="hero h-glass" id="top">
+
+  <section class="hero h-split" id="top">
     <div class="wrap">
       <div class="hero-copy">
         <span class="eyebrow">Sanitär &amp; Heizung in Berlin-Blankenfelde</span>
@@ -496,7 +625,7 @@ body{background-color:var(--wash,var(--bg));transition:background-color .9s ease
         </div>
         
       </div>
-      <div class="hero-art" aria-hidden="true"><svg class="art m-sanitaer" viewBox="0 0 600 600" role="presentation"><g data-depth="-0.04"><defs><radialGradient id="smg"><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="sm"><rect width="600" height="600" fill="url(#smg)"/></mask></defs><g mask="url(#sm)"><g class="slide"><path class="l" stroke-width="1.3" d="M0 140 Q50 125.45731847546995 100 140 Q150 154.54268152453005 200 140 Q250 125.45731847546995 300 140 Q350 154.54268152453005 400 140 Q450 125.45731847546995 500 140 Q550 154.54268152453005 600 140 Q650 125.45731847546995 700 140 Q750 154.54268152453005 800 140"/><path class="l" stroke-width="1.3" d="M0 182 Q50 162.228173608426 100 182 Q150 201.771826391574 200 182 Q250 162.228173608426 300 182 Q350 201.771826391574 400 182 Q450 162.228173608426 500 182 Q550 201.771826391574 600 182 Q650 162.228173608426 700 182 Q750 201.771826391574 800 182"/><path class="l" stroke-width="1.3" d="M0 224 Q50 200.84878199268132 100 224 Q150 247.15121800731868 200 224 Q250 200.84878199268132 300 224 Q350 247.15121800731868 400 224 Q450 200.84878199268132 500 224 Q550 247.15121800731868 600 224 Q650 200.84878199268132 700 224 Q750 247.15121800731868 800 224"/><path class="l" stroke-width="1.3" d="M0 266 Q50 251.88005557097495 100 266 Q150 280.11994442902505 200 266 Q250 251.88005557097495 300 266 Q350 280.11994442902505 400 266 Q450 251.88005557097495 500 266 Q550 280.11994442902505 600 266 Q650 251.88005557097495 700 266 Q750 280.11994442902505 800 266"/><path class="l" stroke-width="1.3" d="M0 308 Q50 289.17242269357666 100 308 Q150 326.82757730642334 200 308 Q250 289.17242269357666 300 308 Q350 326.82757730642334 400 308 Q450 289.17242269357666 500 308 Q550 326.82757730642334 600 308 Q650 289.17242269357666 700 308 Q750 326.82757730642334 800 308"/><path class="l" stroke-width="1.3" d="M0 350 Q50 329.71887465240434 100 350 Q150 370.28112534759566 200 350 Q250 329.71887465240434 300 350 Q350 370.28112534759566 400 350 Q450 329.71887465240434 500 350 Q550 370.28112534759566 600 350 Q650 329.71887465240434 700 350 Q750 370.28112534759566 800 350"/><path class="l" stroke-width="1.3" d="M0 392 Q50 370.99061618046835 100 392 Q150 413.00938381953165 200 392 Q250 370.99061618046835 300 392 Q350 413.00938381953165 400 392 Q450 370.99061618046835 500 392 Q550 413.00938381953165 600 392 Q650 370.99061618046835 700 392 Q750 413.00938381953165 800 392"/><path class="l" stroke-width="1.3" d="M0 434 Q50 418.1732323858887 100 434 Q150 449.8267676141113 200 434 Q250 418.1732323858887 300 434 Q350 449.8267676141113 400 434 Q450 418.1732323858887 500 434 Q550 449.8267676141113 600 434 Q650 418.1732323858887 700 434 Q750 449.8267676141113 800 434"/><path class="l" stroke-width="1.3" d="M0 476 Q50 461.77090870030224 100 476 Q150 490.22909129969776 200 476 Q250 461.77090870030224 300 476 Q350 490.22909129969776 400 476 Q450 461.77090870030224 500 476 Q550 490.22909129969776 600 476 Q650 461.77090870030224 700 476 Q750 490.22909129969776 800 476"/></g></g></g><g data-depth="0.05"><circle class="s" cx="300" cy="300" r="170" stroke-width="1.5" style="transform-box:fill-box;transform-origin:center;transform:scale(calc(.85 + var(--v) * .3))"/><path class="l" stroke-width="2" d="M210 470Q340 540 470 470"/><ellipse class="a" cx="340" cy="492" rx="44" ry="9" stroke-width="2" style="transform-box:fill-box;transform-origin:center;transform:scale(calc(.4 + var(--v) * .9));opacity:calc(var(--v) * 1.6 - .3)"/></g><g data-depth="0.11"><rect class="f" x="96" y="196" width="22" height="64" rx="5"/><path class="a draw" pathLength="1" stroke-width="20" stroke-linecap="round" d="M118 228H290a50 50 0 0 1 50 50v22"/><g style="transform-box:view-box;transform-origin:230px 192px;transform:rotate(calc((var(--v) - .4) * -50deg))"><path class="a" stroke-width="5" stroke-linecap="round" d="M230 218V192M196 192h68"/></g><path class="f" d="M340 318c14 18 22 31 22 42a22 22 0 0 1-44 0c0-11 8-24 22-42z" style="transform:translateY(calc(max(0, var(--v) - .3) * 180px));opacity:calc(1.5 - var(--v))"/></g></svg></div>
+      <div class="hero-art d-logo" aria-hidden="true"><div class="art logo-art"><div class="logo-plate" data-depth=".05"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNjAiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCAyNjAgNjQiPjxyZWN0IHdpZHRoPSIyNjAiIGhlaWdodD0iNjQiIHJ4PSI2IiBmaWxsPSIjZjZkNDBhIi8+PHRleHQgeD0iMTMwIiB5PSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsICdUaW1lcyBOZXcgUm9tYW4nLCBzZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIzNCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZpbGw9IiMxMTEiPlBVTVBFTiBPSEw8L3RleHQ+PC9zdmc+Cg==" alt=""></div><i class="logo-glow"></i></div></div>
     </div>
   </section>
   <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Pumpen</span><span>Brunnenbau</span><span>Schwimmbadtechnik</span><span>Abwassertechnik</span><span>Sanitär &amp; Heizung</span><span>Medizintechnik</span><span>Armaturen &amp; Behälterbau</span><span>Gartentechnik</span><span>Solar, Wärmepumpen &amp; Sauna</span><span>Pumpen</span><span>Brunnenbau</span><span>Schwimmbadtechnik</span><span>Abwassertechnik</span><span>Sanitär &amp; Heizung</span><span>Medizintechnik</span><span>Armaturen &amp; Behälterbau</span><span>Gartentechnik</span><span>Solar, Wärmepumpen &amp; Sauna</span></div></div>
@@ -513,21 +642,23 @@ body{background-color:var(--wash,var(--bg));transition:background-color .9s ease
     <div class="wrap"><p class="src">Angaben laut bisheriger Website von Pumpen Ohl.</p></div>
   </section>
 
+
+  <section class="sec band" id="ablauf">
+    <div class="wrap">
+      <div class="sec-head rv"><div><span class="eyebrow">Ablauf</span><h2 style="margin-top:16px">So einfach geht’s.</h2></div></div>
+      <div class="steps">
+        <div class="step rv" style="--d:0s"><div class="num">01</div><h3>Anfrage</h3><p>Rufen Sie an, schreiben Sie eine E-Mail oder nutzen Sie die Termin-Anfrage – wir melden uns zeitnah zurück.</p></div><div class="step rv" style="--d:0.1s"><div class="num">02</div><h3>Termin &amp; Beratung</h3><p>Wir schauen uns die Situation vor Ort an und beraten verständlich.</p></div><div class="step rv" style="--d:0.2s"><div class="num">03</div><h3>Ausführung</h3><p>Fachgerechte Arbeit – und eine Baustelle, die wir sauber hinterlassen.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="leistungen">
     <div class="wrap">
       <div class="sec-head rv">
         <div><span class="eyebrow">Leistungen</span><h2 style="margin-top:16px">Komplettlösungen rund um Wasser.</h2></div>
         <p class="lead">Ein Überblick über unsere Schwerpunkte. Sprechen Sie uns gern an – auch wenn Ihr Anliegen hier nicht aufgeführt ist.</p>
       </div>
-      <div class="services"><article class="card tilt rv svc" style="--d:0s"><span class="n">01</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1M18.7 18.7l-2.1-2.1M7.4 7.4L5.3 5.3"/></svg></span><h3>Pumpen</h3><p>Vertrieb sämtlicher Fabrikate, Reparatur, Instandsetzung und Wartung – in der eigenen Werkstatt mit Prüfstand.</p><ul class="svc-items"><li>Tauch-, Schmutz- &amp; Abwasserpumpen</li><li>Brunnen- &amp; Tiefbrunnenpumpen</li><li>Hauswasser- &amp; Druckerhöhungsanlagen</li><li>Garten-, Teich- &amp; Schwimmbadpumpen</li><li>Steuer- &amp; Regelsysteme</li></ul></article>
-        <article class="card tilt rv svc" style="--d:0.07s"><span class="n">02</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"/></svg></span><h3>Brunnenbau</h3><p>Tief-, Trink-, Lösch- und Gartenbrunnen bis 80 Meter Tiefe – mit DIN- und EN-genormtem Material, auch bei enger Zufahrt. Bezahlung bei Erfolgsbohrung.</p><ul class="svc-items"><li>Wasseranalysen</li><li>Wasseraufbereitung &amp; Filterung</li><li>Reparatur &amp; Wartung</li></ul></article>
-        <article class="card tilt rv svc" style="--d:0.14s"><span class="n">03</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M21.5 12h-2M4.5 12h-2M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4M18.7 18.7l-1.4-1.4M6.7 6.7L5.3 5.3"/></svg></span><h3>Schwimmbadtechnik</h3><p>Neubau, Sanierung und Wartung von Schwimmbädern – von der Planung bis zur Ausführung, privat und öffentlich.</p><ul class="svc-items"><li>Filteranlagen</li><li>Mess-, Regel- &amp; Dosiertechnik</li><li>Hallen &amp; Abdeckungen</li><li>Wasserpflege &amp; Zubehör</li></ul></article>
-        <article class="card tilt rv svc" style="--d:0s"><span class="n">04</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9a4 4 0 0 1 4 4v9M3 13h9v8M2.5 6v9M14 21.5h7"/></svg></span><h3>Abwassertechnik</h3><p>Abwasserleitungen, Hebeanlagen, Fettabscheider und Rohrleitungsbau – inklusive Schaltanlagen für die Pumpentechnik.</p></article>
-        <article class="card tilt rv svc" style="--d:0.07s"><span class="n">05</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-4.3 4-6.3 4.5-11.3 2.6 1.6 3.8 4 3.6 6.4 1-.6 1.8-1.7 2-3 1.8 2 2.9 4.4 2.9 6.9 0 4-2.6 7.2-6.5 7.2z"/></svg></span><h3>Sanitär &amp; Heizung</h3><p>Frischwasserleitungen, E-Boiler und WC-Einrichtungen sowie Umwälz-, Norm-, Block- und Kreiselpumpen für Heizung und Warmwasser.</p></article>
-        <article class="card tilt rv svc" style="--d:0.14s"><span class="n">06</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h3>Medizintechnik</h3><p>Reparatur, Aufarbeitung und Wartung von Steckbeckenspülen, Pflegekombinationen sowie Reinigungs- und Desinfektionsautomaten in Kliniken und Seniorenheimen.</p></article>
-        <article class="card tilt rv svc" style="--d:0s"><span class="n">07</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.5a4.5 4.5 0 0 0 4.9 6.1L21 12.2 12.2 21l-1.6-1.6A4.5 4.5 0 0 0 4.5 14.5a4.5 4.5 0 0 0 5.6-5.6L4.6 3.4 3.4 4.6"/></svg></span><h3>Armaturen &amp; Behälterbau</h3><p>Industriearmaturen aller Art, Ventile, Wasserzähler und Manometer – dazu Behälter aus Edelstahl und Kunststoff.</p></article>
-        <article class="card tilt rv svc" style="--d:0.07s"><span class="n">08</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l7-7"/></svg></span><h3>Gartentechnik</h3><p>Regenwasser- und Hauswasseranlagen, Teichanlagen und -folien, Schläuche, Fittinge und Filterkies.</p></article>
-        <article class="card tilt rv svc" style="--d:0.14s"><span class="n">09</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2.5L5 13.5h6l-1 8 8.5-11h-6z"/></svg></span><h3>Solar, Wärmepumpen &amp; Sauna</h3><p>Solaranlagen zur Wassererwärmung und Stromerzeugung, Wärmepumpen sowie Planung und Bau von Saunen und Whirlpools.</p></article></div>
+      <div class="svc-list"><article class="svc-row rv" style="--d:0s"><span class="n">01</span><h3>Pumpen</h3><div><p>Vertrieb sämtlicher Fabrikate, Reparatur, Instandsetzung und Wartung – in der eigenen Werkstatt mit Prüfstand.</p><ul class="svc-items"><li>Tauch-, Schmutz- &amp; Abwasserpumpen</li><li>Brunnen- &amp; Tiefbrunnenpumpen</li><li>Hauswasser- &amp; Druckerhöhungsanlagen</li><li>Garten-, Teich- &amp; Schwimmbadpumpen</li><li>Steuer- &amp; Regelsysteme</li></ul></div><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1M18.7 18.7l-2.1-2.1M7.4 7.4L5.3 5.3"/></svg></span></article><article class="svc-row rv" style="--d:0.05s"><span class="n">02</span><h3>Brunnenbau</h3><div><p>Tief-, Trink-, Lösch- und Gartenbrunnen bis 80 Meter Tiefe – mit DIN- und EN-genormtem Material, auch bei enger Zufahrt. Bezahlung bei Erfolgsbohrung.</p><ul class="svc-items"><li>Wasseranalysen</li><li>Wasseraufbereitung &amp; Filterung</li><li>Reparatur &amp; Wartung</li></ul></div><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"/></svg></span></article><article class="svc-row rv" style="--d:0.1s"><span class="n">03</span><h3>Schwimmbadtechnik</h3><div><p>Neubau, Sanierung und Wartung von Schwimmbädern – von der Planung bis zur Ausführung, privat und öffentlich.</p><ul class="svc-items"><li>Filteranlagen</li><li>Mess-, Regel- &amp; Dosiertechnik</li><li>Hallen &amp; Abdeckungen</li><li>Wasserpflege &amp; Zubehör</li></ul></div><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M21.5 12h-2M4.5 12h-2M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4M18.7 18.7l-1.4-1.4M6.7 6.7L5.3 5.3"/></svg></span></article><article class="svc-row rv" style="--d:0.15000000000000002s"><span class="n">04</span><h3>Abwassertechnik</h3><div><p>Abwasserleitungen, Hebeanlagen, Fettabscheider und Rohrleitungsbau – inklusive Schaltanlagen für die Pumpentechnik.</p></div><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9a4 4 0 0 1 4 4v9M3 13h9v8M2.5 6v9M14 21.5h7"/></svg></span></article><article class="svc-row rv" style="--d:0.2s"><span class="n">05</span><h3>Sanitär &amp; Heizung</h3><div><p>Frischwasserleitungen, E-Boiler und WC-Einrichtungen sowie Umwälz-, Norm-, Block- und Kreiselpumpen für Heizung und Warmwasser.</p></div><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-4.3 4-6.3 4.5-11.3 2.6 1.6 3.8 4 3.6 6.4 1-.6 1.8-1.7 2-3 1.8 2 2.9 4.4 2.9 6.9 0 4-2.6 7.2-6.5 7.2z"/></svg></span></article><article class="svc-row rv" style="--d:0.25s"><span class="n">06</span><h3>Medizintechnik</h3><div><p>Reparatur, Aufarbeitung und Wartung von Steckbeckenspülen, Pflegekombinationen sowie Reinigungs- und Desinfektionsautomaten in Kliniken und Seniorenheimen.</p></div><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span></article><article class="svc-row rv" style="--d:0.30000000000000004s"><span class="n">07</span><h3>Armaturen &amp; Behälterbau</h3><div><p>Industriearmaturen aller Art, Ventile, Wasserzähler und Manometer – dazu Behälter aus Edelstahl und Kunststoff.</p></div><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.5a4.5 4.5 0 0 0 4.9 6.1L21 12.2 12.2 21l-1.6-1.6A4.5 4.5 0 0 0 4.5 14.5a4.5 4.5 0 0 0 5.6-5.6L4.6 3.4 3.4 4.6"/></svg></span></article><article class="svc-row rv" style="--d:0.35000000000000003s"><span class="n">08</span><h3>Gartentechnik</h3><div><p>Regenwasser- und Hauswasseranlagen, Teichanlagen und -folien, Schläuche, Fittinge und Filterkies.</p></div><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l7-7"/></svg></span></article><article class="svc-row rv" style="--d:0.4s"><span class="n">09</span><h3>Solar, Wärmepumpen &amp; Sauna</h3><div><p>Solaranlagen zur Wassererwärmung und Stromerzeugung, Wärmepumpen sowie Planung und Bau von Saunen und Whirlpools.</p></div><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2.5L5 13.5h6l-1 8 8.5-11h-6z"/></svg></span></article></div>
     </div>
   </section>
 
@@ -558,17 +689,7 @@ body{background-color:var(--wash,var(--bg));transition:background-color .9s ease
     </div>
   </section>
 
-  <section class="sec band" id="ablauf">
-    <div class="wrap">
-      <div class="sec-head rv"><div><span class="eyebrow">Ablauf</span><h2 style="margin-top:16px">So einfach geht’s.</h2></div></div>
-      <div class="steps">
-        <div class="step rv" style="--d:0s"><div class="num">01</div><h3>Anfrage</h3><p>Rufen Sie an, schreiben Sie eine E-Mail oder nutzen Sie die Termin-Anfrage – wir melden uns zeitnah zurück.</p></div><div class="step rv" style="--d:0.1s"><div class="num">02</div><h3>Termin &amp; Beratung</h3><p>Wir schauen uns die Situation vor Ort an und beraten verständlich.</p></div><div class="step rv" style="--d:0.2s"><div class="num">03</div><h3>Ausführung</h3><p>Fachgerechte Arbeit – und eine Baustelle, die wir sauber hinterlassen.</p></div>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="sec" id="kontakt">
+  <section class="sec close-invert" id="kontakt">
     <div class="wrap">
       <div class="cta rv">
         <div>

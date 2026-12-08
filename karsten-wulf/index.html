@@ -589,11 +589,51 @@ body{background-color:var(--wash,var(--bg));transition:background-color .9s ease
 @media (max-width:900px){.hero .wrap,.h-catalog .wrap,.h-split-rev .wrap{grid-template-columns:1fr}}
 @media (min-width:901px){.g-stage .hero .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}}
 @media (max-width:1300px) and (min-width:1100px){.g-stage .hero h1{font-size:calc(clamp(2.4rem,5vw,4.6rem) * var(--h1-scale,1))}}
+
+/* ===== SCROLL-3D-SZENE (engine.js setzt .has-scene, sobald WebGL2 läuft; ohne WebGL bleibt alles wie oben) ===== */
+.scene-cv{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.4s ease;display:block}
+.scene-cv.is-ready{opacity:1}
+.scene-scrim,.scene-hud{display:none}
+.has-scene .scene-scrim{display:block;position:fixed;inset:0;z-index:0;pointer-events:none}
+.has-scene main,.has-scene .foot{position:relative;z-index:1}
+.has-scene .bpgrid,.has-scene .speedfx,.has-scene .circuitfx,.has-scene .bgfx{display:none}
+.has-scene .hero-art{display:none}
+.has-scene .hero .wrap{grid-template-columns:minmax(0,1fr)}
+.has-scene .band,.has-scene .stats,.has-scene .marquee{background:color-mix(in srgb,var(--surface) 74%,transparent);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2)}
+.has-scene .card,.has-scene .cta{box-shadow:0 18px 50px -28px rgba(0,0,0,.45)}
+.has-scene .g-stage .stage-aside,.has-scene.g-stage .stage-aside{background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+/* Bauphasen-Anzeige */
+.has-scene .scene-hud{position:fixed;z-index:3;bottom:26px;right:28px;display:grid;grid-template-columns:auto auto;align-items:baseline;gap:4px 18px;min-width:230px;padding:14px 18px 16px;border:1px solid var(--line);border-radius:calc(var(--radius) + 4px);background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);pointer-events:none;transition:opacity .4s}
+.has-scene.sc-l .scene-hud{right:auto;left:28px}
+.scene-hud b{justify-self:end;color:var(--accent);font-weight:700;letter-spacing:.04em}
+.scene-hud span{grid-column:1/-1;color:var(--ink);letter-spacing:.04em;text-transform:none;font-size:.86rem;font-weight:600}
+.scene-hud em{grid-column:1/-1;height:2px;margin-top:6px;background:var(--line);border-radius:2px;overflow:hidden}
+.scene-hud em i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+@media (min-width:1100px){
+  .has-scene .scene-scrim{background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 92%,transparent) 30%,color-mix(in srgb,var(--bg) 40%,transparent) 50%,transparent 64%)}
+  .has-scene.sc-l .scene-scrim{background:linear-gradient(270deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 92%,transparent) 30%,color-mix(in srgb,var(--bg) 40%,transparent) 50%,transparent 64%)}
+  .has-scene main .wrap{width:min(720px,54vw);margin-left:max(40px,calc((100vw - 1260px) / 2));margin-right:auto}
+  .has-scene.sc-l main .wrap{margin-left:auto;margin-right:max(40px,calc((100vw - 1260px) / 2))}
+  .has-scene .g-stage main .wrap,.has-scene.g-stage main .wrap{width:min(640px,calc(100vw - 300px - 42vw));margin-left:clamp(28px,4vw,64px)}
+  .has-scene .hero .wrap{min-height:min(84svh,820px)}
+  .has-scene .h-poster .hero-copy,.has-scene .hero-copy{max-width:none}
+}
+@media (max-width:1099px){
+  .has-scene .scene-scrim{background:var(--bg);opacity:calc(.12 + var(--hero-out,0) * .66)}
+  .has-scene .hero .wrap{min-height:calc(100svh - 110px);align-content:end;padding-top:44svh}
+  .has-scene .hero-copy{position:relative}
+  .has-scene .hero-copy::before{content:"";position:absolute;inset:-28px -24px -40px;z-index:-1;background:linear-gradient(to top,var(--bg) 62%,color-mix(in srgb,var(--bg) 60%,transparent) 88%,transparent);pointer-events:none}
+}
+@media (max-width:1099px){.has-scene .scene-hud{display:none}}
+@media print{.scene-cv,.scene-scrim,.scene-hud{display:none!important}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Karsten Wulf GmbH","address":{"@type":"PostalAddress","streetAddress":"Rudolstädter Str. 2","postalCode":"10713","addressLocality":"Berlin","addressCountry":"DE"},"telephone":"+49 30 78703806","email":"karsten-wulf@web.de"}</script>
 </head>
 <body class="s-outline fx-water g-catalog nav-bar d-index r-0">
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div><div class="waterfx" aria-hidden="true"><svg viewBox="0 0 2400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 Q75 0 150 22 T300 22 Q375 40 450 22 T600 22 Q675 0 750 22 T900 22 Q975 40 1050 22 T1200 22 Q1275 0 1350 22 T1500 22 Q1575 40 1650 22 T1800 22 Q1875 0 1950 22 T2100 22 Q2175 40 2250 22 T2400 22 V40 H0z"/></svg><svg viewBox="0 0 2400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 Q75 0 150 18 T300 18 Q375 40 450 18 T600 18 Q675 0 750 18 T900 18 Q975 40 1050 18 T1200 18 Q1275 0 1350 18 T1500 18 Q1575 40 1650 18 T1800 18 Q1875 0 1950 18 T2100 18 Q2175 40 2250 18 T2400 18 V40 H0z"/></svg></div>
+<canvas id="scene" class="scene-cv" aria-hidden="true"></canvas><div class="scene-scrim" aria-hidden="true"></div>
+<div id="scene-hud" class="scene-hud" aria-hidden="true"><small>Installation</small><b>0 %</b><span></span><em><i></i></em></div>
+<script type="application/json" id="scene-cfg">{"mode":"light","bg":"#fdf2e9","ink":"#231305","accent":"#ca6f1e","side":"l","mirror":false,"orbit":0.45753853735513983,"seed":1425239114}</script>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <div class="pbar" role="note"><span><strong>Entwurf von TWN Media</strong><span class="pb-for"> für Karsten Wulf</span> · <span class="pb-long">unverbindliche Vorschau, </span>nicht die offizielle Website</span><button type="button" data-pb-close aria-label="Hinweis schließen"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 
@@ -1053,6 +1093,479 @@ body{background-color:var(--wash,var(--bg));transition:background-color .9s ease
   // Vorschau-Hinweis schließen
   var pb = d.querySelector('[data-pb-close]');
   if (pb) pb.addEventListener('click', function () { pb.parentNode.remove(); });
+})();
+</script>
+<script>/* Gemeinsame Bausteine der Branchen-Szenen */
+window.TWN_KIT = {
+  ground: function (S, ph) { S.box('ground', [0, -0.5, 0], 600, 1, 600, ph || 0); },
+  // Fenster auf allen vier Seiten eines Quaders (Mitte x/z = 0)
+  windows: function (S, o) {
+    var out = [];
+    [{ n: [0, 1], len: o.W, off: o.D / 2, cols: o.cols || Math.max(2, Math.round(o.W / 2.6)) }, { n: [1, 0], len: o.D, off: o.W / 2, cols: o.side || Math.max(2, Math.round(o.D / 2.8)) },
+     { n: [0, -1], len: o.W, off: o.D / 2, cols: o.cols || Math.max(2, Math.round(o.W / 2.6)) }, { n: [-1, 0], len: o.D, off: o.W / 2, cols: o.side || Math.max(2, Math.round(o.D / 2.8)) }]
+      .forEach(function (f, fi) {
+        if (o.faces && o.faces.indexOf(fi) < 0) return;
+        var tan = [f.n[1], -f.n[0]], rotY = Math.atan2(f.n[0], f.n[1]), step = f.len / f.cols;
+        for (var fl = 0; fl < o.floors; fl++) for (var c = 0; c < f.cols; c++) {
+          var t = -f.len / 2 + (c + 0.5) * step, y = (o.y0 || 0) + fl * o.FH + o.FH * 0.55, hh = o.FH * 0.5, ww = Math.min(step * 0.55, 1.4);
+          var pos = function (d) { return [f.n[0] * (f.off + d) + tan[0] * t, y, f.n[1] * (f.off + d) + tan[1] * t]; };
+          out.push({ pos: pos, rotY: rotY, w: ww, h: hh, fl: fl, c: c, face: fi });
+        }
+      });
+    return out;
+  },
+  // Wandsegmente entlang des Umfangs (für wachsende Wände)
+  perimeter: function (W, D, step) {
+    var segs = [];
+    function run(x0, z0, dx, dz, len, rotY) { var n = Math.max(1, Math.round(len / step)), s = len / n; for (var i = 0; i < n; i++) segs.push({ c: [x0 + dx * (i + 0.5) * s, z0 + dz * (i + 0.5) * s], len: s, rotY: rotY }); }
+    run(-W / 2, D / 2, 1, 0, W, 0); run(W / 2, D / 2, 0, -1, D, Math.PI / 2); run(W / 2, -D / 2, -1, 0, W, 0); run(-W / 2, -D / 2, 0, 1, D, Math.PI / 2);
+    return segs;
+  },
+  // Rohr, das in Stücken wächst (Phase ph0 → ph1)
+  grow: function (S, mt, pts, r, ph0, ph1, seg) {
+    var total = 0, i, L = [];
+    for (i = 1; i < pts.length; i++) { var l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]); L.push(l); total += l; }
+    var acc = 0, sl = seg || 0.6;
+    for (i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], b = pts[i], n = Math.max(1, Math.ceil(L[i - 1] / sl));
+      for (var k = 0; k < n; k++) {
+        var t0 = k / n, t1 = (k + 1) / n;
+        var p0 = [a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0, a[2] + (b[2] - a[2]) * t0], p1 = [a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1, a[2] + (b[2] - a[2]) * t1];
+        var ph = ph0 + (ph1 - ph0) * ((acc + L[i - 1] * t0) / total);
+        S.tube(mt, p0, p1, r, ph);
+      }
+      acc += L[i - 1];
+      S.box(mt, b, r * 2.4, r * 2.4, r * 2.4, ph0 + (ph1 - ph0) * (acc / total));
+    }
+  },
+  // Aufgeschnittenes Haus (Rückwand, linke Wand, Decken) für Innenansichten
+  cutaway: function (S, o) {
+    var W = o.W, D = o.D, F = o.floors, FH = o.FH, ph = o.ph || 0;
+    S.box('stone', [0, -0.25, 0], W + 0.6, 0.5, D + 0.6, ph);
+    S.box('body', [0, F * FH / 2, -D / 2], W, F * FH, 0.3, ph);
+    S.box('body2', [-W / 2, F * FH / 2, 0], 0.3, F * FH, D, ph);
+    for (var fl = 0; fl < F; fl++) {
+      S.box('trim', [0, fl * FH + 0.08, 0], W, 0.16, D, ph);
+      S.box('wood', [0.15, fl * FH + 0.17, 0.15], W - 0.3, 0.02, D - 0.3, ph);
+    }
+    S.box('trim', [0, F * FH, 0], W + 0.3, 0.25, D + 0.3, ph);
+    // Fensteröffnungen in der Rückwand
+    for (fl = 0; fl < F; fl++) for (var c = 0; c < 3; c++) S.box('glass', [-W / 2 + W * (c + 0.5) / 3, fl * FH + FH * 0.55, -D / 2 + 0.17], 1.3, FH * 0.45, 0.04, ph);
+  }
+};
+
+/* Sanitär & Heizung: Steigleitungen, Verteilung, Heizkörper, Bad im aufgeschnittenen Haus */
+window.TWN_SCENE = function (S) {
+  var K = window.TWN_KIT, r = S.rnd;
+  var F = 2, FH = 3.2, W = 11, D = 8;
+  K.ground(S);
+  S.box('pave', [2, 0.02, 2], W + 10, 0.04, D + 10, 0);
+  K.cutaway(S, { W: W, D: D, floors: F, FH: FH });
+  var bx = -W / 2 + 1.2, bz = -D / 2 + 0.9;
+  S.box('white', [bx, 1.2, bz], 1.1, 2, 0.9, 0.06);
+  S.box('accent', [bx, 1.6, bz + 0.46], 0.5, 0.3, 0.02, 0.07);
+  S.cyl('steel', [bx + 1.4, 1, bz], 0.45, 1.8, 0.08);
+  var wz = -D / 2 + 0.35, warm = 'accentMet', cold = 'steel';
+  // Steigleitungen
+  K.grow(S, warm, [[bx + 0.2, 2.2, bz], [bx + 0.2, 2.6, wz], [bx + 0.8, 2.6, wz], [bx + 0.8, F * FH - 0.4, wz]], 0.07, 0.12, 0.32);
+  K.grow(S, cold, [[bx + 1.4, 1.9, bz], [bx + 1.4, 2.4, wz], [bx + 1.3, 2.4, wz], [bx + 1.3, F * FH - 0.4, wz]], 0.06, 0.14, 0.34);
+  // Verteilung je Geschoss + Heizkörper
+  for (var fl = 0; fl < F; fl++) {
+    var y = fl * FH + 0.55, b = 0.34 + fl * 0.12;
+    K.grow(S, warm, [[bx + 0.8, y, wz], [W / 2 - 0.6, y, wz]], 0.05, b, b + 0.12);
+    K.grow(S, cold, [[bx + 1.3, y + 0.25, wz], [W / 2 - 0.6, y + 0.25, wz]], 0.045, b + 0.02, b + 0.14);
+    for (var k = 0; k < 3; k++) {
+      var rx = -W / 2 + W * (k + 0.5) / 3;
+      S.box('white', [rx, fl * FH + 1.0, wz + 0.15], 1.4, 0.8, 0.12, 0.56 + fl * 0.04 + k * 0.01);
+      S.plane('glowAcc', [rx, fl * FH + 1.0, wz + 0.22], 1.3, 0.7, 0, 0.56);
+      S.tube(warm, [rx - 0.6, y, wz], [rx - 0.6, fl * FH + 0.7, wz + 0.15], 0.035, 0.56 + fl * 0.04);
+    }
+  }
+  // Bad im OG
+  var oy = FH + 0.2;
+  S.box('white', [1.5, oy + 0.3, -1.8], 1.8, 0.6, 0.85, 0.7);
+  S.box('glass', [1.5, oy + 0.55, -1.8], 1.5, 0.05, 0.6, 0.71);
+  S.box('white', [-1.2, oy + 0.45, -3.2], 0.5, 0.45, 0.65, 0.74);
+  S.box('white', [-1.2, oy + 0.85, -3.55], 0.5, 0.6, 0.15, 0.74);
+  S.box('white', [3.8, oy + 0.85, -3.4], 0.8, 0.12, 0.5, 0.76);
+  S.tube('steel', [3.8, oy + 1.2, -3.6], [3.8, oy + 0.95, -3.45], 0.03, 0.77);
+  S.box('glass', [4.5, oy + 1.1, -1.6], 0.04, 2, 1.6, 0.78);
+  S.box('stone', [4.9, oy + 0.03, -2.4], 1.2, 0.06, 1.6, 0.78);
+  S.tube('steel', [4.9, oy + 2.1, -3.6], [4.9, oy + 2.1, -2.6], 0.03, 0.79);
+  S.cyl('steel', [4.9, oy + 2.05, -2.6], 0.18, 0.04, 0.79);
+  // Küche EG
+  S.box('body2', [2.5, 0.6, -3.4], 3, 0.9, 0.7, 0.8);
+  S.box('stone', [2.5, 1.07, -3.4], 3.1, 0.05, 0.75, 0.8);
+  // Wärmepumpe außen
+  S.box('white', [W / 2 + 1.5, 0.6, -1], 1.2, 1.2, 0.6, 0.86);
+  S.cyl('dark', [W / 2 + 1.5, 0.65, -0.68], 0.4, 0.05, 0.86);
+  K.grow(S, warm, [[W / 2 + 0.9, 0.4, -1], [W / 2 - 0.2, 0.4, -1], [W / 2 - 0.2, 0.55, wz]], 0.05, 0.86, 0.9);
+  return { target: [0.5, F * FH * 0.45, 0], radius: 30, height: F * FH + 5, start: 0.1,
+    lights: function (b, ev) { return Math.max(ev * 0.6, S.clamp((b - 0.9) / 0.08)); },
+    phases: ['Rohbau', 'Wärmeerzeuger', 'Steigleitungen', 'Verteilung', 'Heizkörper', 'Bad & Küche', 'Inbetriebnahme'] };
+};
+
+/* TWN Media – Scroll-3D-Szene (WebGL2, ohne Bibliotheken). Abgeleitet aus der SA-Diki-Website.
+   Erwartet window.TWN_SCENE(S) (Branchen-Szene) und <script type="application/json" id="scene-cfg">.
+   Jedes Bauteil hat eine Phase (0..1): es erscheint, sobald der Baufortschritt sie erreicht. */
+(function () {
+  'use strict';
+  var d = document, root = d.documentElement;
+  var cfgEl = d.getElementById('scene-cfg'), canvas = d.getElementById('scene');
+  if (!cfgEl || !canvas || typeof window.TWN_SCENE !== 'function') return;
+  var CFG = JSON.parse(cfgEl.textContent);
+  var gl = null;
+  try { gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' }); } catch (e) {}
+  if (!gl) return;
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var clamp = function (v, a, b) { a = a === undefined ? 0 : a; b = b === undefined ? 1 : b; return Math.min(b, Math.max(a, v)); };
+  var smooth = function (t) { return t * t * (3 - 2 * t); };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  function hex(h) { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); var n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(function (c) { return c / 255; }); }
+  function lin(c) { return c.map(function (x) { return Math.pow(x, 2.2); }); }
+  function mixv(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
+  function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+  function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function norm(a) { var l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
+  var seed = CFG.seed || 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+
+  /* ---------- Shader ---------- */
+  var VS = '#version 300 es\n' +
+    'layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNor;\n' +
+    'layout(location=2) in vec4 aM0; layout(location=3) in vec4 aM1; layout(location=4) in vec4 aM2; layout(location=5) in vec4 aM3; layout(location=6) in vec2 aAnim;\n' +
+    'uniform mat4 uVP; uniform float uBuild; uniform float uDrop; uniform vec2 uRise; out vec3 vPos; out vec3 vNor;\n' +
+    'void main(){ float t=clamp((uBuild-aAnim.x)/0.045,0.0,1.0); if(t<=0.0){ gl_Position=vec4(3.0,3.0,3.0,1.0); vPos=vec3(0.0); vNor=vec3(0.0,1.0,0.0); return; }\n' +
+    ' mat4 m=mat4(aM0,aM1,aM2,aM3); vec4 wp=m*vec4(aPos,1.0); float e=1.0-(1.0-t)*(1.0-t);\n' +
+    ' wp.y+=(1.0-e)*uDrop + aAnim.y*smoothstep(uRise.x,uRise.y,uBuild); vPos=wp.xyz;\n' +
+    ' vNor=normalize(transpose(inverse(mat3(m)))*aNor); gl_Position=uVP*wp; }';
+  var FS = '#version 300 es\nprecision highp float;\n' +
+    'in vec3 vPos; in vec3 vNor; out vec4 o;\n' +
+    'uniform vec3 uColor; uniform vec3 uEmissive; uniform float uRough; uniform float uMetal; uniform float uOpacity; uniform int uUnlit;\n' +
+    'uniform vec3 uCam; uniform vec3 uSky; uniform vec3 uGround; uniform float uHemi;\n' +
+    'uniform vec3 uKeyDir; uniform vec3 uKeyCol; uniform vec3 uFillDir; uniform vec3 uFillCol;\n' +
+    'uniform vec3 uFog; uniform vec2 uFogR; uniform float uExposure;\n' +
+    'vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0); }\n' +
+    'vec3 lightUp(vec3 N, vec3 V, vec3 L, vec3 col, vec3 dc, vec3 sc, float sh){ float nl=max(dot(N,L),0.0); vec3 H=normalize(L+V);\n' +
+    ' float s=pow(max(dot(N,H),0.0),sh)*(sh+8.0)/25.0; return (dc+sc*s)*nl*col; }\n' +
+    'void main(){\n' +
+    ' float dist=length(vPos-uCam); float f=smoothstep(uFogR.x,uFogR.y,dist); vec3 c;\n' +
+    ' if(uUnlit==1){ c=aces(uColor*uExposure); c=mix(c,uFog,f); o=vec4(pow(c,vec3(1.0/2.2)),uOpacity); return; }\n' +
+    ' vec3 N=normalize(vNor); if(!gl_FrontFacing) N=-N; vec3 V=normalize(uCam-vPos);\n' +
+    ' vec3 dc=uColor*(1.0-uMetal*0.8); vec3 sc=mix(vec3(0.04),uColor,uMetal); float sh=mix(220.0,10.0,uRough);\n' +
+    ' c=dc*mix(uGround,uSky,N.y*0.5+0.5)*uHemi;\n' +
+    ' c+=lightUp(N,V,uKeyDir,uKeyCol,dc,sc,sh); c+=lightUp(N,V,uFillDir,uFillCol,dc,sc,sh);\n' +
+    ' vec3 R=reflect(-V,N); c+=sc*mix(uGround,uSky*1.6,smoothstep(-0.15,0.7,R.y))*(1.0-uRough*0.75)*uMetal;\n' +
+    ' c+=uEmissive; c=aces(c*uExposure); c=mix(c,uFog,f); o=vec4(pow(c,vec3(1.0/2.2)),uOpacity); }';
+  function shader(type, src) {
+    var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  var prog = gl.createProgram();
+  try {
+    gl.attachShader(prog, shader(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  } catch (err) { if (window.console) console.warn('Szene deaktiviert:', err); return; }
+  gl.useProgram(prog);
+  var U = {};
+  ['uVP', 'uBuild', 'uDrop', 'uRise', 'uColor', 'uEmissive', 'uRough', 'uMetal', 'uOpacity', 'uUnlit', 'uCam', 'uSky', 'uGround', 'uHemi',
+    'uKeyDir', 'uKeyCol', 'uFillDir', 'uFillCol', 'uFog', 'uFogR', 'uExposure']
+    .forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+
+  /* ---------- Geometrien ---------- */
+  function mesh(pos, nor, idx) {
+    var g = { pos: gl.createBuffer(), nor: gl.createBuffer(), idx: gl.createBuffer(), n: idx.length };
+    gl.bindBuffer(gl.ARRAY_BUFFER, g.pos); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pos), gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, g.nor); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(nor), gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, g.idx); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+    return g;
+  }
+  function quads(faces) {
+    var p = [], n = [], i = [];
+    faces.forEach(function (f) {
+      var b = p.length / 3;
+      f[0].forEach(function (v) { p.push(v[0], v[1], v[2]); n.push(f[1][0], f[1][1], f[1][2]); });
+      if (f[0].length === 4) i.push(b, b + 1, b + 2, b, b + 2, b + 3); else i.push(b, b + 1, b + 2);
+    });
+    return mesh(p, n, i);
+  }
+  var h = 0.5;
+  var GEO = {
+    box: quads([
+      [[[h, -h, h], [h, -h, -h], [h, h, -h], [h, h, h]], [1, 0, 0]],
+      [[[-h, -h, -h], [-h, -h, h], [-h, h, h], [-h, h, -h]], [-1, 0, 0]],
+      [[[-h, h, h], [h, h, h], [h, h, -h], [-h, h, -h]], [0, 1, 0]],
+      [[[-h, -h, -h], [h, -h, -h], [h, -h, h], [-h, -h, h]], [0, -1, 0]],
+      [[[-h, -h, h], [h, -h, h], [h, h, h], [-h, h, h]], [0, 0, 1]],
+      [[[h, -h, -h], [-h, -h, -h], [-h, h, -h], [h, h, -h]], [0, 0, -1]]
+    ]),
+    plane: quads([[[[-h, -h, 0], [h, -h, 0], [h, h, 0], [-h, h, 0]], [0, 0, 1]]]),
+    cyl: (function () {
+      var seg = 14, p = [], n = [], i = [];
+      for (var s = 0; s <= seg; s++) { var a = s / seg * Math.PI * 2, x = Math.cos(a), z = Math.sin(a); p.push(x, -h, z, x, h, z); n.push(x, 0, z, x, 0, z); }
+      for (s = 0; s < seg; s++) { var k = s * 2; i.push(k, k + 1, k + 3, k, k + 3, k + 2); }
+      [-h, h].forEach(function (y) {
+        var c = p.length / 3; p.push(0, y, 0); n.push(0, Math.sign(y), 0);
+        for (var s2 = 0; s2 <= seg; s2++) { var a2 = s2 / seg * Math.PI * 2; p.push(Math.cos(a2), y, Math.sin(a2)); n.push(0, Math.sign(y), 0); }
+        for (s2 = 0; s2 < seg; s2++) { if (y > 0) i.push(c, c + 2 + s2, c + 1 + s2); else i.push(c, c + 1 + s2, c + 2 + s2); }
+      });
+      return mesh(p, n, i);
+    })(),
+    // Dreiecksprisma (Satteldach), Grundfläche 1×1, First in der Mitte, Höhe 1
+    prism: quads([
+      [[[-h, 0, h], [h, 0, h], [h, 1, 0], [-h, 1, 0]], norm([0, 0.5, 1])],
+      [[[h, 0, -h], [-h, 0, -h], [-h, 1, 0], [h, 1, 0]], norm([0, 0.5, -1])],
+      [[[h, 0, h], [h, 0, -h], [h, 1, 0]], [1, 0, 0]],
+      [[[-h, 0, -h], [-h, 0, h], [-h, 1, 0]], [-1, 0, 0]],
+      [[[-h, 0, -h], [h, 0, -h], [h, 0, h], [-h, 0, h]], [0, -1, 0]]
+    ])
+  };
+
+  // Extrusion eines konvexen 2D-Profils (x/y) in die Tiefe z = -0.5..0.5
+  function extrude(pts) {
+    var p = [], n = [], i = [], k, m = pts.length;
+    for (k = 0; k < m; k++) {
+      var a = pts[k], b = pts[(k + 1) % m], nn = norm([b[1] - a[1], -(b[0] - a[0]), 0]), base = p.length / 3;
+      p.push(a[0], a[1], h, b[0], b[1], h, b[0], b[1], -h, a[0], a[1], -h); for (var q = 0; q < 4; q++) n.push(nn[0], nn[1], 0);
+      i.push(base, base + 1, base + 2, base, base + 2, base + 3);
+    }
+    [h, -h].forEach(function (z) {
+      var base = p.length / 3;
+      pts.forEach(function (v) { p.push(v[0], v[1], z); n.push(0, 0, Math.sign(z)); });
+      for (k = 1; k < m - 1; k++) i.push(base, base + k, base + k + 1);
+    });
+    return mesh(p, n, i);
+  }
+
+  /* ---------- Matrizen ---------- */
+  function M(x, y, z, pos) { return [x[0], x[1], x[2], 0, y[0], y[1], y[2], 0, z[0], z[1], z[2], 0, pos[0], pos[1], pos[2], 1]; }
+  function boxM(c, sx, sy, sz, rotY) { var co = Math.cos(rotY || 0), si = Math.sin(rotY || 0); return M([co * sx, 0, -si * sx], [0, sy, 0], [si * sz, 0, co * sz], c); }
+  function tubeM(a, b, r) {
+    var dv = sub(b, a), yv = norm(dv), ref = Math.abs(yv[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
+    var xv = norm(cross(yv, ref)), zv = cross(xv, yv);
+    return M([xv[0] * r, xv[1] * r, xv[2] * r], dv, [zv[0] * r, zv[1] * r, zv[2] * r], [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]);
+  }
+  // Platte auf einer Dachfläche: Neigung a (rad) um die x-Achse, Normale zeigt nach außen (+z-Seite) bzw. (-z) mit side=-1
+  function slopeM(c, sx, sy, sz, a, side) {
+    var s = side || 1, ca = Math.cos(a), sa = Math.sin(a);
+    return M([sx, 0, 0], [0, ca * sy, s * sa * sy], [0, -sa * sz, s * ca * sz], c);
+  }
+
+
+  /* ---------- Farben aus der Website-Palette ---------- */
+  var dark = CFG.mode === 'dark';
+  var BG = hex(CFG.bg), INK = hex(CFG.ink), ACC = hex(CFG.accent);
+  var BGl = lin(BG);
+  function tone(t) { return lin(mixv(BG, INK, t)); }
+  function mat(color, rough, metal, extra) { var m = { color: color, rough: rough, metal: metal, emissive: [0, 0, 0], opacity: 1, unlit: 0 }; for (var k in extra) m[k] = extra[k]; return m; }
+  var MAT = {
+    body: mat(dark ? tone(0.13) : tone(0.09), 0.95, 0),
+    body2: mat(dark ? tone(0.2) : tone(0.2), 0.9, 0),
+    trim: mat(dark ? tone(0.26) : tone(0.34), 0.85, 0),
+    dark: mat(dark ? tone(0.05) : tone(0.62), 0.4, 0.35),
+    glass: mat(dark ? lin([0.05, 0.07, 0.09]) : lin([0.32, 0.4, 0.48]), 0.08, 0.85),
+    steel: mat(lin([0.78, 0.8, 0.83]), 0.32, 0.9),
+    steelDk: mat(lin([0.52, 0.55, 0.6]), 0.5, 0.8),
+    accent: mat(lin(ACC), 0.45, 0.15),
+    accentMet: mat(lin(ACC), 0.3, 0.6),
+    wood: mat(lin([0.45, 0.33, 0.22]), 0.85, 0),
+    green: mat(lin([0.2, 0.33, 0.2]), 0.95, 0),
+    green2: mat(lin([0.29, 0.43, 0.24]), 0.95, 0),
+    ground: mat(dark ? tone(0.02) : tone(0.04), 1, 0),
+    pave: mat(dark ? tone(0.08) : tone(0.14), 0.95, 0),
+    stone: mat(dark ? tone(0.3) : tone(0.3), 0.9, 0),
+    tile: mat(dark ? tone(0.09) : tone(0.62), 0.7, 0.1),
+    white: mat(lin([0.92, 0.92, 0.9]), 0.6, 0),
+    paint: mat(lin(mixv(ACC, [1, 1, 1], 0.5)), 0.9, 0),
+    paint2: mat(lin(mixv(ACC, [1, 1, 1], 0.78)), 0.9, 0),
+    rubber: mat(lin([0.04, 0.04, 0.045]), 0.85, 0),
+    shadow: mat(dark ? [0, 0, 0] : lin(mixv(BG, INK, 0.55)), 1, 0, { unlit: 1, opacity: dark ? 0.22 : 0.13, shade: 1 }),
+    glow: mat(lin([1, 0.75, 0.45]), 1, 0, { unlit: 1, opacity: 0 }),
+    glowAcc: mat(lin(ACC).map(function (c) { return c * 1.6; }), 1, 0, { unlit: 1, opacity: 0 })
+  };
+
+  /* ---------- Bauteil-API für die Branchen-Szenen ---------- */
+  var parts = {}; // key "geo|mat" → [{m, ph, rise}]
+  function add(geo, matName, m, ph, rise) {
+    var k = geo + '|' + matName; (parts[k] = parts[k] || []).push({ m: m, ph: ph || 0, rise: rise || 0 });
+  }
+  var S = {
+    rnd: rnd, cfg: CFG, clamp: clamp, lerp: lerp, dark: dark, MAT: MAT,
+    box: function (mt, c, sx, sy, sz, ph, rotY, rise) { add('box', mt, boxM(c, sx, sy, sz, rotY), ph, rise); },
+    tube: function (mt, a, b, r, ph, rise) { add('cyl', mt, tubeM(a, b, r), ph, rise); },
+    cyl: function (mt, c, r, hgt, ph, rise) { add('cyl', mt, M([r, 0, 0], [0, hgt, 0], [0, 0, r], c), ph, rise); },
+    wheel: function (mt, c, r, w, axis, ph, rise) { // Achse entlang x (axis=0) oder z (axis=1)
+      add('cyl', mt, axis ? M([r, 0, 0], [0, 0, w], [0, r, 0], c) : M([0, r, 0], [w, 0, 0], [0, 0, r], c), ph, rise);
+    },
+
+    plane: function (mt, c, sx, sy, rotY, ph) { add('plane', mt, boxM(c, sx, sy, 1, rotY), ph); },
+    gable: function (mt, c, w, dpt, hgt, ph, rotY) { add('prism', mt, boxM(c, w, hgt, dpt, rotY), ph); },
+    slope: function (mt, c, sx, sy, sz, a, side, ph) { add('box', mt, slopeM(c, sx, sy, sz, a, side), ph); },
+    raw: function (geo, mt, m, ph, rise) { add(geo, mt, m, ph, rise); },
+    shape: function (name, pts) { GEO[name] = extrude(pts); },
+    solid: function (name, mt, c, sx, sy, sz, ph, rotY, rise) { add(name, mt, boxM(c, sx, sy, sz, rotY), ph, rise); },
+    shadow: function (c, sx, sz, ph, rotY, y) { for (var k = 0; k < 3; k++) add('box', 'shadow', boxM([c[0], (y || 0) + 0.012 + k * 0.004, c[1]], sx * (1 + k * 0.18), 0.004, sz * (1 + k * 0.18), rotY), ph); },
+    M: M, tubeM: tubeM
+  };
+  var scene = window.TWN_SCENE(S) || {};
+
+  /* ---------- Batches ---------- */
+  var batches = [], glowBatches = [], shadeBatches = [];
+  Object.keys(parts).forEach(function (k) {
+    var geoName = k.split('|')[0], matName = k.split('|')[1], list = parts[k], geo = GEO[geoName];
+    var vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, geo.pos); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, geo.nor); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
+    var arr = new Float32Array(list.length * 18);
+    list.forEach(function (p, i) { arr.set(p.m, i * 18); arr[i * 18 + 16] = p.ph; arr[i * 18 + 17] = p.rise; });
+    var ib = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, ib); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
+    for (var c = 0; c < 4; c++) { gl.enableVertexAttribArray(2 + c); gl.vertexAttribPointer(2 + c, 4, gl.FLOAT, false, 72, c * 16); gl.vertexAttribDivisor(2 + c, 1); }
+    gl.enableVertexAttribArray(6); gl.vertexAttribPointer(6, 2, gl.FLOAT, false, 72, 64); gl.vertexAttribDivisor(6, 1);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, geo.idx);
+    gl.bindVertexArray(null);
+    var b = { vao: vao, n: geo.n, mat: MAT[matName] || MAT.body, count: list.length };
+    (b.mat.shade ? shadeBatches : b.mat.unlit ? glowBatches : batches).push(b);
+  });
+
+  /* ---------- Licht ---------- */
+  var SKY = dark ? lin([0.62, 0.68, 0.78]) : lin([0.9, 0.92, 0.96]);
+  var GROUND = dark ? BGl : lin(mixv(BG, INK, 0.2));
+  var side = CFG.side === 'l' ? -1 : 1;
+  var KEY_DIR = norm([30 * side, 42, 38]), FILL_DIR = norm([-35 * side, 14, 12]);
+  var KEY_DAY = lin([0.92, 0.94, 0.97]), KEY_EVE = lin([1, 0.75, 0.54]), FILL = lin([0.53, 0.58, 0.68]);
+  gl.uniform3fv(U.uSky, SKY); gl.uniform3fv(U.uGround, GROUND);
+  gl.uniform3fv(U.uKeyDir, KEY_DIR); gl.uniform3fv(U.uFillDir, FILL_DIR);
+  gl.uniform1f(U.uExposure, dark ? 1.0 : 0.9);
+  gl.uniform2f(U.uRise, scene.rise ? scene.rise[0] : 2, scene.rise ? scene.rise[1] : 3);
+
+  /* ---------- Kamera (je Website eigener Weg) ---------- */
+  var T = scene.target || [0, 3, 0], R = scene.radius || 40, HH = scene.height || 10;
+  var a0 = (CFG.orbit || 0.6) * (CFG.mirror ? -1 : 1);
+  var swing = (0.3 + rnd() * 0.25) * (CFG.mirror ? -1 : 1);
+  var KEYS = [
+    { p: 0.00, th: a0, r: R * 1.18, h: HH * 0.45 },
+    { p: 0.30, th: a0 + swing * 0.45, r: R * 1.0, h: HH * 0.7 },
+    { p: 0.62, th: a0 + swing, r: R * 0.86, h: HH * 1.05 },
+    { p: 1.00, th: a0 + swing * 0.55, r: R * 1.08, h: HH * 0.75 }
+  ];
+  function camAt(p) {
+    var i = 0; while (i < KEYS.length - 2 && p > KEYS[i + 1].p) i++;
+    var a = KEYS[i], b = KEYS[i + 1], t = smooth(clamp((p - a.p) / (b.p - a.p))), o = {};
+    ['th', 'r', 'h'].forEach(function (k) { o[k] = lerp(a[k], b[k], t); });
+    return o;
+  }
+  function viewProj(eye, tgt, fovDeg, aspect, shift, vshift) {
+    var zA = norm(sub(eye, tgt)), xA = norm(cross([0, 1, 0], zA)), yA = cross(zA, xA);
+    var v = [xA[0], yA[0], zA[0], 0, xA[1], yA[1], zA[1], 0, xA[2], yA[2], zA[2], 0,
+      -(xA[0] * eye[0] + xA[1] * eye[1] + xA[2] * eye[2]), -(yA[0] * eye[0] + yA[1] * eye[1] + yA[2] * eye[2]), -(zA[0] * eye[0] + zA[1] * eye[1] + zA[2] * eye[2]), 1];
+    var near = 0.5, far = 900, f = 1 / Math.tan(fovDeg * Math.PI / 360);
+    var p = [f / aspect, 0, 0, 0, 0, f, 0, 0, -2 * shift, -2 * (vshift || 0), (far + near) / (near - far), -1, 0, 0, 2 * far * near / (near - far), 0];
+    var out = new Float32Array(16);
+    for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) { var s = 0; for (var k = 0; k < 4; k++) s += p[k * 4 + r] * v[c * 4 + k]; out[c * 4 + r] = s; }
+    return out;
+  }
+
+  /* ---------- Scroll-Fortschritt ---------- */
+  var endEl = d.getElementById('kontakt');
+  var state = { p: 0, target: 0 };
+  function readScroll() {
+    var max = endEl ? endEl.offsetTop + endEl.offsetHeight * 0.5 - window.innerHeight : root.scrollHeight - window.innerHeight;
+    state.target = clamp((window.scrollY || 0) / Math.max(1, max));
+  }
+  window.addEventListener('scroll', readScroll, { passive: true });
+  var mouse = { x: 0, y: 0, sx: 0, sy: 0 };
+  if (!reduce && window.matchMedia('(pointer: fine)').matches) {
+    window.addEventListener('pointermove', function (e) { mouse.x = (e.clientX / window.innerWidth) * 2 - 1; mouse.y = (e.clientY / window.innerHeight) * 2 - 1; }, { passive: true });
+  }
+  var W_PX = 0, H_PX = 0, fov = 30, shift = 0, dirty = true, wide = true;
+  function layout() {
+    var w = window.innerWidth, hgt = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, w < 1024 ? 1.5 : 1.75);
+    W_PX = Math.round(w * dpr); H_PX = Math.round(hgt * dpr); canvas.width = W_PX; canvas.height = H_PX;
+    wide = w >= 1100;
+    fov = w < 640 ? 42 : w < 1100 ? 36 : 30;
+    shift = (w >= 1400 ? 0.3 : w >= 1100 ? 0.26 : 0) * side;
+    readScroll(); dirty = true;
+  }
+  window.addEventListener('resize', layout);
+  layout(); state.p = state.target;
+  gl.enable(gl.DEPTH_TEST);
+
+  /* ---------- Anzeige der Bauphase ---------- */
+  var hud = d.getElementById('scene-hud'), hudPct = hud && hud.querySelector('b'), hudTxt = hud && hud.querySelector('span'), hudBar = hud && hud.querySelector('i');
+  var phases = scene.phases || CFG.phases || [];
+  var lastHud = '';
+  function setHud(build) {
+    if (!hud) return;
+    var pct = Math.round(build * 100), name = phases.length ? phases[Math.min(phases.length - 1, Math.floor(build * phases.length * 0.999))] : '';
+    var key = pct + name; if (key === lastHud) return; lastHud = key;
+    hudPct.textContent = pct + ' %'; hudTxt.textContent = name; hudBar.style.width = pct + '%';
+  }
+
+  function setMat(m) {
+    gl.uniform3fv(U.uColor, m.color); gl.uniform3fv(U.uEmissive, m.emissive);
+    gl.uniform1f(U.uRough, m.rough); gl.uniform1f(U.uMetal, m.metal); gl.uniform1f(U.uOpacity, m.opacity); gl.uniform1i(U.uUnlit, m.unlit);
+  }
+  function drawB(b) { if (!b.count) return; setMat(b.mat); gl.bindVertexArray(b.vao); gl.drawElementsInstanced(gl.TRIANGLES, b.n, gl.UNSIGNED_SHORT, 0, b.count); }
+
+  var start = scene.start === undefined ? 0.16 : scene.start;
+  function render(p) {
+    var build = clamp(start + clamp((p - 0.02) / 0.72) * (1 - start));
+    if (reduce) build = Math.max(build, 0.999);
+    gl.uniform1f(U.uBuild, build + 0.0001);
+    gl.uniform1f(U.uDrop, reduce ? 0 : (scene.drop || 1.2));
+    setHud(build);
+
+    var ev = dark ? smooth(clamp((p - 0.8) / 0.18)) : smooth(clamp((p - 0.85) / 0.15)) * 0.45;
+    var fog = mixv(BG, mixv(BG, [0.08, 0.06, 0.05], 0.4), dark ? ev : 0);
+    gl.uniform3fv(U.uFog, fog);
+    var R0 = scene.radius || 40; gl.uniform2f(U.uFogR, R0 * 1.4, R0 * 4.2);
+    gl.uniform3fv(U.uKeyCol, mixv(KEY_DAY, KEY_EVE, ev).map(function (c) { return c * lerp(dark ? 2.1 : 1.7, dark ? 0.9 : 1.3, ev); }));
+    gl.uniform3fv(U.uFillCol, FILL.map(function (c) { return c * (dark ? 0.35 : 0.55); }));
+    gl.uniform1f(U.uHemi, lerp(dark ? 0.55 : 0.62, dark ? 0.3 : 0.5, ev));
+    var lights = scene.lights ? scene.lights(build, ev) : ev;
+    MAT.glow.opacity = clamp(lights) * 0.85; MAT.glowAcc.opacity = clamp(lights) * 0.9;
+
+    var c = camAt(p), aspect = W_PX / H_PX;
+    var r = c.r * (aspect < 0.75 ? 1.12 : aspect < 1.2 ? 1.1 : 1);
+    var th = c.th + mouse.sx * 0.03;
+    var tgt = [T[0], T[1] + (scene.follow ? scene.follow * build : 0), T[2]];
+    var eye = [tgt[0] + Math.sin(th) * r, c.h - mouse.sy * 0.5, tgt[2] + Math.cos(th) * r];
+    gl.uniformMatrix4fv(U.uVP, false, viewProj(eye, tgt, fov, aspect, wide ? shift : 0, wide ? 0 : 0.24));
+    gl.uniform3fv(U.uCam, eye);
+    gl.viewport(0, 0, W_PX, H_PX);
+    gl.clearColor(fog[0], fog[1], fog[2], 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.disable(gl.BLEND); gl.depthMask(true);
+    batches.forEach(drawB);
+    if (shadeBatches.length) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); shadeBatches.forEach(drawB); gl.depthMask(true); gl.disable(gl.BLEND); }
+    if (MAT.glow.opacity > 0.002) {
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE); gl.depthMask(false);
+      glowBatches.forEach(drawB);
+      gl.depthMask(true); gl.disable(gl.BLEND);
+    }
+  }
+
+  root.classList.add('has-scene', 'sc-' + (CFG.side === 'l' ? 'l' : 'r'));
+  function heroOut() { root.style.setProperty('--hero-out', clamp((window.scrollY || 0) / (window.innerHeight * 0.8)).toFixed(3)); }
+  window.addEventListener('scroll', heroOut, { passive: true }); heroOut();
+  var lastT = performance.now(), first = true;
+  function frame(now) {
+    var dt = Math.min((now - lastT) / 1000, 0.05); lastT = now;
+    var prevP = state.p, pmx = mouse.sx, pmy = mouse.sy;
+    state.p = reduce ? state.target : lerp(state.p, state.target, 1 - Math.exp(-dt / 0.38));
+    if (Math.abs(state.p - state.target) < 0.00005) state.p = state.target;
+    mouse.sx += (mouse.x - mouse.sx) * 0.05; mouse.sy += (mouse.y - mouse.sy) * 0.05;
+    if (dirty || state.p !== prevP || Math.abs(mouse.sx - pmx) > 1e-4 || Math.abs(mouse.sy - pmy) > 1e-4) {
+      render(state.p); dirty = false;
+      if (first) { first = false; canvas.classList.add('is-ready'); }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  window.__sceneSet = function (p) { state.target = state.p = p; dirty = true; };
 })();
 </script>
 </body>

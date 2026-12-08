@@ -8,12 +8,12 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="generator" content="TWN Media">
 <meta name="twn-slug" content="desomax">
-<meta name="twn-layout" content="hero=center strip=marquee services=mosaic surface=glass fx=wipe">
+<meta name="twn-layout" content="grammar=stage palette=marke-feld font=futura nav=minimal hero=art services=stack close=colophon strip=marquee">
 <title>desoMAX – Gebäudereinigung in Berlin-Wilhelmstadt</title>
 <meta name="description" content="desoMAX: Gebäudereinigung in Berlin-Wilhelmstadt. Büros, Praxen, Verkaufsräume, Treppenhäuser, Glas und Böden – umweltverträglich gereinigt, in dem Rhythmus, der zu Ihnen passt. Schon ab 5 m², vom Kiosk bis zum Großraumbüro.">
-<meta name="theme-color" content="#f4f7fb">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231b6fd8%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22Arial%22%20font-weight%3D%22700%22%20font-size%3D%2228%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E">
-<style>:root{--bg:#f4f7fb;--surface:#ffffff;--surface2:#e8eef6;--ink:#0b2a4a;--muted:#55708d;--line:rgba(11,42,74,.1);--line-strong:rgba(0,0,0,.15);--accent:#1b6fd8;--accent-ink:#ffffff;--head:"Helvetica Neue", "Neue Haas Grotesk Display Pro", "Segoe UI", Arial, sans-serif;--head-w:600;--head-case:none;--track:-.03em;--radius:18px;--h1-lh:0.96;--body:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;color-scheme:light}
+<meta name="theme-color" content="#980e98">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22Arial%22%20font-weight%3D%22700%22%20font-size%3D%2228%22%20text-anchor%3D%22middle%22%20fill%3D%22%23980e98%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E">
+<style>:root{--bg:#980e98;--surface:#a021a0;--surface2:#890d89;--ink:#ffffff;--muted:#deb2de;--line:rgba(255,255,255,.09);--line-strong:rgba(255,255,255,.17);--accent:#ffffff;--accent-ink:#980e98;--head:Futura, "Century Gothic", "Avenir Next", "Trebuchet MS", sans-serif;--head-w:700;--head-case:none;--track:-.02em;--radius:0px;--h1-lh:1;--body:"Gill Sans", "Gill Sans MT", Calibri, "Segoe UI", sans-serif;--h1-style2:normal;--h1-scale:1;color-scheme:dark}
 /* TWN Media – Basis-Stylesheet für Lead-Websites. Theme kommt über :root-Variablen aus trades.js. */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
@@ -461,10 +461,138 @@ body{background-color:var(--wash,var(--bg));transition:background-color .9s ease
 .about .src{margin-top:22px}
 @media (max-width:860px){.about-grid{grid-template-columns:1fr}}
 @media (max-width:380px){.facts{grid-template-columns:1fr}}
+
+/* ═════════════════════════════════════════════════════════════
+   DESIGN-DNA – Seitengerüst (g-*), Navigation (nav-*), Hero-Element (d-*), Schluss (close-*), Radius (r-*)
+   ═════════════════════════════════════════════════════════════ */
+.hero h1 .ln:nth-child(2)>span{font-style:var(--h1-style2,normal)}
+.r-0 .btn,.r-0 .chip,.r-0 .abar,.r-0 .abar a,.r-0 .abar button,.r-0 .mono,.r-0 .x,.r-0 .form input,.r-0 .form select,.r-0 .form textarea{border-radius:0}
+.r-4 .btn,.r-4 .chip,.r-4 .abar,.r-4 .abar a,.r-4 .abar button,.r-4 .form input,.r-4 .form select,.r-4 .form textarea{border-radius:4px}
+.field .hero-art::after{display:none}
+.field .btn-primary{box-shadow:none}
+
+/* Navigation */
+.nav-loud .nav,.nav-loud .nav.scrolled{background:var(--accent);color:var(--accent-ink);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav-loud .nav-links a{color:inherit;opacity:.78}.nav-loud .nav-links a:hover{opacity:1;color:inherit}
+.nav-loud .brand-name small{color:inherit;opacity:.75}
+.nav-loud .mono{background:var(--accent-ink);color:var(--accent)}
+.nav-loud .nav .btn-primary{background:var(--accent-ink);color:var(--accent);box-shadow:none}
+.nav-minimal .nav-links{display:none}
+.nav-center .nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"links brand btn"}
+.nav-center .brand{grid-area:brand;justify-self:center;flex-direction:column;gap:6px;text-align:center}
+.nav-center .brand-name small{display:none}
+.nav-center .nav-links{grid-area:links;gap:22px}
+.nav-center .nav .btn{grid-area:btn;justify-self:end}
+.nav-center .nav .wrap{height:84px}
+@media (max-width:900px){.nav-center .nav .wrap{grid-template-columns:1fr auto;grid-template-areas:"brand btn";height:72px}.nav-center .brand{justify-self:start;flex-direction:row;text-align:left}.nav-center .brand-name small{display:block}}
+.nav-center .brand .mono,.nav-center .brand .logo{display:none}
+@media (max-width:900px){.nav-center .brand .mono,.nav-center .brand .logo{display:grid}}
+
+/* Gerüst: Plakat */
+.h-poster .wrap{grid-template-columns:1fr;align-content:end;min-height:min(90svh,900px)}
+.h-poster h1{font-size:clamp(3.2rem,12.5vw,11.5rem);line-height:calc(var(--h1-lh,.95) - .04);margin:18px 0 28px}
+.h-poster .lead{font-size:clamp(1.1rem,1.6vw,1.35rem);color:var(--ink);opacity:.82}
+.h-poster .hero-art{position:absolute;right:0;top:clamp(20px,6vw,70px);width:min(360px,32vw);z-index:0}
+.h-poster .hero-copy{position:relative;z-index:1}
+.g-poster h2{font-size:clamp(2.4rem,6vw,5rem)}
+@media (max-width:900px){.h-poster .hero-art{position:relative;right:auto;top:auto;width:min(70vw,300px);justify-self:start;order:-1}}
+
+/* Gerüst: Editorial (Kapitel, Haarlinien) */
+.g-editorial main{counter-reset:ch}
+.g-editorial .sec{border-top:1px solid var(--line-strong)}
+.g-editorial .sec-head .eyebrow::before{counter-increment:ch;content:"Kapitel " counter(ch,decimal-leading-zero) " ·";width:auto;height:auto;background:none;color:var(--accent);letter-spacing:.14em}
+.g-editorial .card{box-shadow:none}
+.g-editorial .lead{font-size:clamp(1.08rem,1.5vw,1.3rem)}
+.g-editorial .hero h1{font-weight:var(--head-w)}
+
+/* Gerüst: Katalog (Hero = Leistungsverzeichnis) */
+.hero-art.d-index{aspect-ratio:auto!important;max-width:520px}
+.hero-art.d-index::after{display:none}
+.index-art .k{margin-bottom:6px}
+.index-art ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-strong)}
+.index-art li a{display:flex;gap:18px;align-items:baseline;padding:14px 2px;border-bottom:1px solid var(--line-strong);text-decoration:none;font:var(--head-w) clamp(1.05rem,1.8vw,1.5rem)/1.15 var(--head);text-transform:var(--head-case);letter-spacing:var(--track);transform:translateX(calc((var(--v) - .4) * var(--i) * 7px));transition:color .2s}
+.index-art li a:hover{color:var(--accent)}
+.index-art .n{font:600 .78rem/1 var(--body);color:var(--accent);letter-spacing:.06em;flex:none}
+
+/* Gerüst: Bühne (feste Kontakt-Seitenleiste) */
+.stage-aside{display:none}
+@media (min-width:1100px){
+  .g-stage main{display:grid;grid-template-columns:300px minmax(0,1fr)}
+  .g-stage main>*{grid-column:2;min-width:0}
+  .g-stage .stage-aside{grid-column:1;grid-row:1/span 30;position:sticky;top:72px;align-self:start;height:calc(100svh - 72px);display:flex;flex-direction:column;gap:10px;padding:34px 28px;border-right:1px solid var(--line);overflow:auto;background:var(--surface)}
+  .g-stage main .wrap{width:calc(100% - clamp(40px,6vw,96px))}
+  .g-stage .hero .wrap{min-height:min(78svh,760px)}
+  .g-stage .stage-nav{display:grid;gap:2px;margin:18px 0;border-top:1px solid var(--line)}
+  .g-stage .stage-nav a{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--muted)}
+  .g-stage .stage-nav a:hover{color:var(--ink)}
+  .g-stage .stage-nav span{color:var(--accent);font-size:.8rem;font-weight:700}
+  .g-stage .nav-links{display:none}
+}
+.stage-name{font:var(--head-w) 1.5rem/1.1 var(--head);letter-spacing:var(--track);margin-top:14px}
+.stage-meta,.stage-addr,.stage-hours{color:var(--muted);font-size:.9rem}
+.stage-tel{font:var(--head-w) 1.45rem/1 var(--head);color:var(--accent);text-decoration:none;margin:10px 0 4px}
+.stage-logo{height:56px;max-width:180px;justify-content:start}
+.stage-aside .btn{margin-top:auto}
+
+/* Gerüst: Siegel (zentriert) */
+.h-masthead .wrap{grid-template-columns:1fr;justify-items:center;text-align:center;min-height:auto}
+.h-masthead .hero-copy{display:flex;flex-direction:column;align-items:center;max-width:980px}
+.h-masthead .lead{margin-inline:auto}
+.h-masthead .hero-cta{justify-content:center}
+.h-masthead .hero-art{order:-1;width:min(300px,62vw);justify-self:center}
+.h-masthead h1{font-size:clamp(2.8rem,7.6vw,6.6rem)}
+
+/* Hero-Element: Kennzahl */
+.fact-art{position:relative;display:grid;place-content:center;text-align:center;width:100%;height:100%}
+.fact-ring{position:absolute;inset:7%;border:1.5px solid var(--line-strong);border-radius:50%}
+.fact-num{position:relative;font:var(--head-w) clamp(4.6rem,13vw,11rem)/.85 var(--head);letter-spacing:-.05em;color:var(--accent);transform:translateY(calc((.4 - var(--v)) * 34px))}
+.fact-lbl{position:relative;display:block;max-width:16em;margin:16px auto 0;font:650 .82rem/1.35 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.fact-line{position:relative;display:block;height:3px;width:calc(min(1, var(--v) * 2.5) * 220px);margin:18px auto 0;background:var(--accent)}
+
+/* Hero-Element: Siegel mit umlaufender Schrift */
+.badge-art .badge-txt{fill:var(--ink);font:700 27px var(--body);letter-spacing:.2em}
+.badge-art .badge-spin{transform-box:view-box;transform-origin:50% 50%;animation:spin 60s linear infinite;rotate:calc(var(--v) * 140deg)}
+.badge-art .badge-ini{fill:var(--accent);font:var(--head-w) 132px var(--head);letter-spacing:-.04em}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Hero-Element: Logo auf Tafel */
+.logo-art{position:relative;display:grid;place-items:center;width:100%;height:100%}
+.logo-plate{display:grid;place-items:center;background:#fff;border-radius:calc(var(--radius) * 2 + 10px);padding:clamp(28px,4vw,56px);max-width:88%;box-shadow:0 40px 90px -40px rgba(0,0,0,.55);transform:rotate(calc((var(--v) - .4) * -9deg)) scale(calc(.94 + var(--v) * .1))}
+.logo-plate img{max-height:190px;width:auto}
+
+/* Schluss-Varianten */
+.close-invert .cta{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.close-invert .cta .eyebrow,.close-invert .cta dt{color:inherit;opacity:.78}
+.close-invert .cta .eyebrow::before{background:currentColor}
+.close-invert .cta .tel{color:inherit}
+.close-invert .cta .btn-primary{background:var(--accent-ink);color:var(--accent);box-shadow:none}
+.close-invert .cta .btn-ghost{border-color:currentColor;color:inherit}
+.close-colophon .cta{background:transparent;border:0;border-top:2px solid var(--ink);border-radius:0;padding:44px 0 0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.close-colophon .cta::after{display:none}
+.close-colophon .cta .tel{font-size:clamp(2.4rem,6.5vw,5rem)}
+
+@media (prefers-reduced-motion:reduce){.badge-art .badge-spin{animation:none}}
+
+/* Korrekturen: lange deutsche Wörter, breite Schriften, Platz für Hero-Elemente */
+.hero h1{overflow-wrap:break-word;hyphens:manual;-webkit-hyphens:manual}
+.hero h1{font-size:calc(clamp(2.7rem,7vw,6rem) * var(--h1-scale,1))}
+.h-center h1{font-size:calc(clamp(3rem,8.6vw,7.6rem) * var(--h1-scale,1))}
+.h-editorial h1{font-size:calc(clamp(3rem,8.4vw,8rem) * var(--h1-scale,1))}
+.h-masthead h1{font-size:calc(clamp(2.8rem,7.6vw,6.6rem) * var(--h1-scale,1))}
+.h-poster h1{font-size:calc(clamp(3rem,10vw,10rem) * var(--h1-scale,1))}
+.hero .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.h-split-rev .wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.h-catalog .wrap{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr)}
+.h-catalog h1{font-size:calc(clamp(2.5rem,5.4vw,4.8rem) * var(--h1-scale,1))}
+.h-poster .wrap,.h-masthead .wrap{grid-template-columns:1fr}
+@media (min-width:901px){.h-poster:has(.hero-art) .hero-copy{max-width:calc(100% - min(360px,32vw) - 32px)}.h-poster .hero-art{top:auto;bottom:clamp(40px,7vw,100px)}}
+@media (max-width:900px){.hero .wrap,.h-catalog .wrap,.h-split-rev .wrap{grid-template-columns:1fr}}
+@media (min-width:901px){.g-stage .hero .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}}
+@media (max-width:1300px) and (min-width:1100px){.g-stage .hero h1{font-size:calc(clamp(2.4rem,5vw,4.6rem) * var(--h1-scale,1))}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"desoMAX Gebäudeservice GmbH","address":{"@type":"PostalAddress","streetAddress":"Gatower Straße 80","postalCode":"13595","addressLocality":"Berlin","addressCountry":"DE"},"telephone":"+49309395100","email":"info@desomax.de"}</script>
 </head>
-<body class="s-glass fx-wipe">
+<body class="s-outline fx-wipe g-stage nav-minimal d-art r-0 field">
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <div class="pbar" role="note"><span><strong>Entwurf von TWN Media</strong><span class="pb-for"> für desoMAX</span> · <span class="pb-long">unverbindliche Vorschau, </span>nicht die offizielle Website</span><button type="button" data-pb-close aria-label="Hinweis schließen"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -483,8 +611,18 @@ body{background-color:var(--wash,var(--bg));transition:background-color .9s ease
 </header>
 
 <main id="main">
+<aside class="stage-aside" aria-label="Kontakt auf einen Blick">
+  <span class="logo stage-logo" aria-hidden="true"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAL4AAABaCAIAAAH+xEvIAAAABnRSTlMA/wD/AMyIiHprAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAACXRFWHRDb21tZW50AACJKo0GAAALxklEQVR4nO1d7U8cxxnn3+Czv/bbCVVCVYz9Ia2aTxGW6g9RLVkWWLzJsl1qLH8AoiQ+U2MpZ8nnKkdjY1GKVai4tpA6yGArUMkXTgqKKUaRbZkWYixi3gwJHE93ZvZlZvbZveW8cC88j3467c7Ozj7729/OPLM7O1cGkAoFZftUUKQG3IAyBMVYkDBlwacgns/DozqQzSxxhP+W8d+TVkEnhhTPn1mr9qkZ1n1JLSgjFQRWQca2wTGW4/U2VJyFuU2ItMAG255q+wd2aralrLIy+0Z24Sm78AoKyHQut0i+C9oC1bZ9C+Lyz1KQKeht6baokg5gFGTfVu8PmDdXUyOke8AuqPu5WlC5sr99ozgFxW/DxdNsOX4FpMqAL2ekgjoBsf0ju/CUvf8oLYfQaji4XsIXUSE6JNcxs0nuwSUpaTsfDmUkByprYOVRSA7ZVZKG7xc9a07hkBIHaKu2Q3IVaC/PqKvCocGoE7rEHoNY/ZFXnTuLHpqQHBIeyEEK4pB8VHm5CvGptES9FyCHyJsD7k1h3efkDXmTuzdaY4407/nyxujE5dmbhVHl8LMZWAjFG6/ga1feAOpNiq8k1LBmVVp910xUvDEiL/TAaz8g6bY31T1OsUZsingjDuwO/EBPKTvCC7UueepyC1sw+tqROoj9ji13PoCLE2zB6IwzD5pA80bWSgT1xm3Cm36XN1q4KV+vj2+Z6fUfSlt/L3lTZ/blV3iBRsSOeHPIWkn5crPMvalQvbn+EVuoOMeWz16G7kGI1Jp+fNIC70VBvlLC2i6Y9JhsBeFmnv9Ou56KlFTtVyje7AXIG/KmFEDsEDvETumwE7Dl3YsGughac2KH2CF29oid5CgkH2GdHW7H1fNfQTNleCHJUmRHQH/TrvYVBcSLb8S2S1c7Njsv/+Nx8mssQ2WcLS6gGfafne05iPWYOHUBlpgXe8vOwii0edxis0n221YXmJ1ygL+peVb50xo7wyG0IMzmPbRTablecWVPqHGzYyzMZnAnxUvnQOzItuVKEWaTiFpGyiNr571a80jVDc4Nzx8Gsa3jSTPl23vs9+mmmf5bnrnrWxgTw9H4AJwHVubvHvKFBvFAMAs7kRrM3TVzU1DtJLhSEhhfMjteW8F1Z4kHeQLjb0ATzkra2RqbgPrT9pmkDmstay28nHRWR5ahsdZZ9WLHuFpbj61sl3RX7WzZ2dEsFYCdE9kJKhuJWU7Uw7rExbMddpCpPv0Mb0bhqyUw0o/eZCl/+szJ8E2fw5RMwYstnB27ujlTB1qKnBgmO8CfilbxhTmeB72jq/LbZl3goYqK7jhX6IizzJpzVzYdcrzTwe+sfr4gUqqslH6rxumX0KyuykgUQIseCkot3ikWEDvEDrFD7BA7hQRih9ghdogdYqeQQOwUGDvF0gXNTy+U2CF2iB1ih9ghdogdYucAsFMdZy9b1jzeOGWeK+cvBhq4LT3GCilBdgQO9+CnDaCw4/WKPdZQotrJys5YXLp3POzgsiM+2YnUeA5eOSjs/M/jxmnj79FXAGY9CDoQ7BxP4ifPBofwURmV0YJh54Y18KutE34eg31gx6dmYSMG1yASnJ27rjEV8oiDMvAbp6iZl3Zs77u+2yd2xrzadvG1a0B2tHPTbMbKVoWVleGbBLMJb+3Ig53ssV97zY57XJNtbGsQdjrUbYf4oTRrtjLPYcV9zn87fO8s8Zmq1ZRmP9WdH+H7FTPn2nagXRB2avDI0LxUQdjRFFGGsZPyEJptCYUak51Ja6Tf4QsONfaQyp1N+ID70XafjZs7dtNMf/FvnvM0WxUDCI2wbWfdyfwLXk77lzplKDtoyy2arV3UO/3SCFN/dtxbQR2dKtiZf6iIxV4W31xvLSJbWTWxIYWzjeamn+bwosbXICs7SN1shTyB2PmXum0S2yGlnjxqGjv2MMpIvXJKotI5KkX06a8d4pyhkBbaH4KT+TRCtJsd0ZbbozO1HsNsMjA7I9hJ+munTP0o37YZlR3b1xND4K507NVfWnPSCVyOwrFalSBpKK+RmX1Xb61OZ3B2RFNlH1TrbTqXLSs77nY6KzvzeJnMyjF2xt+YNQVDq87OX9mwT3ajVbQAWJNwzk/Dry2Omu47dAwuOsNxj1xTqJHLFJZ5idxccmJ2dmZc21B2Vjlsasr5dKBuW5XYGevS7xEDHyRgIQNyvVP9KZw6C/FxfqrLrK6pqIHW23CqkW09P2BxxzMPf2Pu1ZvWqbHZWZDuo1krjLA/GJFVHKje8eiO6CY3/OXe99fJvPYk0HG2jIg6adkANnBXA9Jm9WMpVVYwHXBEbh7ZCRE596GCgNghdoqInSICsUPsEDvEDrFTSCB2iB1ih7DPIOkQcgRJh5AjSDqEHEHSIeQIkg4hR5B0CDmCpEPIEQdFOuG+WiyiF5X0CpSkU3Ag6eQfeRcBSYekQ9Ih6RQDSDr5R95FQNIh6ZB0SDrFgIMlnYbRYB+XYCZPp4Cgzu9bXz97lX8RkHSyS0e+0smXu7zGGfUzKBU+E1Agtm1+LUW1ThHAfbEP9+xiHgPT1qyPmlUcTwb9Vo6kU3wIRzqGeB5DtVpO5R8853wh6ZQCwpIOyB/FSyFOZh3WSTolCR/pLIx6/wugh9khM5+RAQzVxOIe/8lE0il2+Esncslzhj7ceMhshzhMSVGSjgo2y9AiDMZ03iN8+pC8CyI06fDJSPA/Z/USj9VCme1XiNIpd82MA3xSj36PCSjkPB1qOWKShlRgx+atORvc06Wsqn9+GKTW2VlU/ofQRD2bWyXvgghROgbOjO6yo8SnXjX/HDgs6TR777XM1VDOF/xtWpkPhyER2LcUz99vrRqMtOTaYMnTCcnd0byrIXTpRHz++hg1ua++D9LZ4lPeiSuW1VxTlemz5wUx12xwntLZWIQvknA1DvVROB+HeBLGJ6HeXeWY3Qr98uxswnQa+gbg0wQ0RqG+E672wRfTsAFIZuNYf78L9fJcdGeh7S58PQN34nC4FoaXnL2MdnN2CgaSELsF56Ome7E+GJiApytI4TlLZ1cPhZXnyyE2WM1YwzTP/+S1LLB0Utj1Phl4sqZlV73lJZ2vusyZp5wL2QqzWxCkytlahM5WNU8ry7DyyJm+7Dd98MY8odTipD5tWs1tmF42t7afYynv3IJNg8Bn0N6ilszjWblkgaZ7EI50Agc9Shc9XOlU+QYoI77zttmGSsfAu4HVs+r8sa6HdDbg6hlEH2KaVyTKUauc3o+RfT/hE571qnqKP2GJ20/gV678No58BMP/hHdqoPcZ+JSMvhAQ5b+9dCIBng47IU6I0qnKpokZK/hF52LVzEs64kD+4bZtGWcSOEQ64wnkMtiTJ/tXOei+kQvQfR8GXUgvsh13lqG9yVM6AhVXoPczbNMl89CV2F5i0sPg0nHeOr2CBtdW84ENaujriLeUTpDg11ZDzg1WEIG6rcNDOoNRzyrn4mnXJrXKQffll0QKgNZZTDPOdSMamqtTrCWKXdGbSEc6nXDDu2S0ymm6Dz66cUtHa5X01qfGL+jBX6G/pXQOBZgZ/C2lI4tmhKe4Z/H0MnfQbUhn6REc1VhohemXcOcaQtD7A6DIYgmiWixiddqNkDl9H2oaofo6TFlxjN2ENQ7A/KaZ+GxIKeHINXixBUbJH55DqpylCT3KOZaAp+vgrxtNOtV/VCYKFfYkqZeMPidERBaKdIL0gFZ5pOye8dd/lypX3C3XIsFLc2nRDJNfTMGdPnO2/65hSP8Xhv8C3fdgbArSj1VMw+sd0C7M3BMYGoLr1v8FGF2zscfwWp2ofHsObtyFNO83vXoOI19C3Mov+kqzP+jFipxjD6Drz1bOHrg+AIMTMO3bPOHSCXx17ehHC3r0EGdXcvGyV+olOZGtUklxKTT7tjur/GHgz3xrsn7p4U1wm/fonJcw8KqiMODfBy5YkHTyj7yLgKRD0iHpkHSKAQdFOoTQQdIh5AiSDiFHkHQIOYKkQ8gRJB1CjiDpEHIESYeQI/4PM3UUldsqjZ8AAAAASUVORK5CYII=" alt=""></span>
+  <p class="stage-name">desoMAX</p>
+  <p class="stage-meta">Gebäudereinigung · Berlin-Wilhelmstadt</p>
+  <a class="stage-tel" href="tel:+49309395100">030 9395100</a>
+  <p class="stage-addr">Gatower Straße 80, 13595 Berlin</p>
+  
+  <nav class="stage-nav" aria-label="Abschnitte"><a href="#ueber-uns"><span>01</span>Über uns</a><a href="#leistungen"><span>02</span>Leistungen</a><a href="#ablauf"><span>03</span>Ablauf</a><a href="#kontakt"><span>04</span>Kontakt</a></nav>
+  <button class="btn btn-primary" type="button" data-open="dlg-termin"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Termin anfragen</button>
+</aside>
 
-  <section class="hero h-center" id="top">
+  <section class="hero h-stage" id="top">
     <div class="wrap">
       <div class="hero-copy">
         <span class="eyebrow">Gebäudereinigung in Berlin-Wilhelmstadt</span>
@@ -541,17 +679,9 @@ body{background-color:var(--wash,var(--bg));transition:background-color .9s ease
         <div><span class="eyebrow">Leistungen</span><h2 style="margin-top:16px">Für jede Fläche das Richtige.</h2></div>
         <p class="lead">Ein Überblick über unsere Schwerpunkte. Sprechen Sie uns gern an – auch wenn Ihr Anliegen hier nicht aufgeführt ist.</p>
       </div>
-      <div class="services mosaic"><article class="card tilt rv svc" style="--d:0s"><span class="n">01</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 8h8v13M2.5 21h19M7 8v.01M7 12v.01M7 16v.01M16 12v.01M16 16v.01"/></svg></span><h3>Unterhaltsreinigung</h3><p>Regelmäßige Reinigung von Büros, Kanzleien, Praxen und Wohnungen – von täglich bis monatlich. Monatlicher Festpreis inklusive Material und Geräten.</p><ul class="svc-items"><li>Büros &amp; Flure</li><li>Arbeitsplätze &amp; Monitore</li><li>Sanitärbereiche</li><li>Küchen &amp; Sozialräume</li><li>Abfallentsorgung</li></ul></article>
-        <article class="card tilt rv svc" style="--d:0.07s"><span class="n">02</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="1.5"/><path d="M12 3.5v17M4.5 12h15"/></svg></span><h3>Glasreinigung</h3><p>Fenster, Glasflächen und Spiegel – gründlich und streifenfrei gereinigt.</p></article>
-        <article class="card tilt rv svc" style="--d:0.14s"><span class="n">03</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg></span><h3>Aufgangsreinigung</h3><p>Treppenhäuser, Flure, Aufgänge und Durchgänge – regelmäßig gepflegt zum monatlichen Festpreis.</p></article>
-        <article class="card tilt rv svc" style="--d:0s"><span class="n">04</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 16.5l9 5 9-5"/></svg></span><h3>Grundreinigung</h3><p>Bodenreinigung mit starken Grundreinigern, auf Wunsch mit Versiegelung – für Gewerbe und Wohnbereich.</p></article>
-        <article class="card tilt rv svc" style="--d:0.07s"><span class="n">05</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg></span><h3>Teppichreinigung</h3><p>Teppiche, textile Bodenbeläge und Teppichfliesen gründlich gereinigt.</p></article>
-        <article class="card tilt rv svc" style="--d:0.14s"><span class="n">06</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4l6 6-2 2-6-6zM12 6L4 14l3 3 8-8"/><path d="M5.5 15.5L3 18l3 3 2.5-2.5"/></svg></span><h3>Baureinigung</h3><p>Reinigung nach Renovierung, Tapezieren oder Innenumbau.</p></article>
-        <article class="card tilt rv svc" style="--d:0s"><span class="n">07</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h3>Urlaubs- &amp; Krankenvertretung</h3><p>Fällt Ihre Reinigungskraft aus, übernehmen wir die Unterhaltsreinigung für die Zeit der Vertretung.</p></article>
-        <article class="card tilt rv svc" style="--d:0.07s"><span class="n">08</span><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h3>Notreinigung</h3><p>Kurzfristiger Reinigungsbedarf? Wir stehen auch für Notreinigungen zur Verfügung.</p></article></div>
+      <div class="svc-stack"><article class="card rv svc-card" style="--i:0"><span class="n">01</span><div><h3>Unterhaltsreinigung</h3><p>Regelmäßige Reinigung von Büros, Kanzleien, Praxen und Wohnungen – von täglich bis monatlich. Monatlicher Festpreis inklusive Material und Geräten.</p><ul class="svc-items"><li>Büros &amp; Flure</li><li>Arbeitsplätze &amp; Monitore</li><li>Sanitärbereiche</li><li>Küchen &amp; Sozialräume</li><li>Abfallentsorgung</li></ul></div><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 8h8v13M2.5 21h19M7 8v.01M7 12v.01M7 16v.01M16 12v.01M16 16v.01"/></svg></span></article><article class="card rv svc-card" style="--i:1"><span class="n">02</span><div><h3>Glasreinigung</h3><p>Fenster, Glasflächen und Spiegel – gründlich und streifenfrei gereinigt.</p></div><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="1.5"/><path d="M12 3.5v17M4.5 12h15"/></svg></span></article><article class="card rv svc-card" style="--i:2"><span class="n">03</span><div><h3>Aufgangsreinigung</h3><p>Treppenhäuser, Flure, Aufgänge und Durchgänge – regelmäßig gepflegt zum monatlichen Festpreis.</p></div><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg></span></article><article class="card rv svc-card" style="--i:3"><span class="n">04</span><div><h3>Grundreinigung</h3><p>Bodenreinigung mit starken Grundreinigern, auf Wunsch mit Versiegelung – für Gewerbe und Wohnbereich.</p></div><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 16.5l9 5 9-5"/></svg></span></article><article class="card rv svc-card" style="--i:4"><span class="n">05</span><div><h3>Teppichreinigung</h3><p>Teppiche, textile Bodenbeläge und Teppichfliesen gründlich gereinigt.</p></div><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg></span></article><article class="card rv svc-card" style="--i:5"><span class="n">06</span><div><h3>Baureinigung</h3><p>Reinigung nach Renovierung, Tapezieren oder Innenumbau.</p></div><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4l6 6-2 2-6-6zM12 6L4 14l3 3 8-8"/><path d="M5.5 15.5L3 18l3 3 2.5-2.5"/></svg></span></article><article class="card rv svc-card" style="--i:6"><span class="n">07</span><div><h3>Urlaubs- &amp; Krankenvertretung</h3><p>Fällt Ihre Reinigungskraft aus, übernehmen wir die Unterhaltsreinigung für die Zeit der Vertretung.</p></div><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span></article><article class="card rv svc-card" style="--i:7"><span class="n">08</span><div><h3>Notreinigung</h3><p>Kurzfristiger Reinigungsbedarf? Wir stehen auch für Notreinigungen zur Verfügung.</p></div><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span></article></div>
     </div>
   </section>
-
 
   <section class="sec band" id="ablauf">
     <div class="wrap">
@@ -562,7 +692,8 @@ body{background-color:var(--wash,var(--bg));transition:background-color .9s ease
     </div>
   </section>
 
-  <section class="sec" id="kontakt">
+
+  <section class="sec close-colophon" id="kontakt">
     <div class="wrap">
       <div class="cta rv">
         <div>

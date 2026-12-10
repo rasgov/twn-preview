@@ -1642,7 +1642,7 @@ window.TWN_SCENE = function (S) {
   function render(p) {
     var build = clamp(start + clamp((p - 0.02) / 0.72) * (1 - start));
     var ie = 1 - Math.pow(1 - intro, 3); build *= ie;
-    if (reduce) build = Math.max(build, 0.999);
+    // „Bewegung reduzieren“: kein Intro, kein Nachziehen, kein Einschweben. Der Baufortschritt folgt aber weiter dem Scrollen.
     gl.uniform1f(U.uBuild, build + 0.0001);
     gl.uniform1f(U.uDrop, reduce ? 0 : (scene.drop || 1.2));
     setHud(build);
